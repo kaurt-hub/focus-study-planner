@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- left vertical sidebar -->
+         <aside class="sidebar">
+            <div class="brand-logo">F</div>
+            <nav class="nav-side-menu">
+                <button class="menu-item selected" title="Dashboard">⊞</button>
+                <button class="menu-item" title="Schedule">📅</button>
+                <button class="menu-item" title="Analytics">📊</button>
+                <button class="menu-item" title="Tasks">☑</button>
+            </nav>
+         </aside>
+         <!-- Main Dashboard Container -->
+          <main class="dashboard">
+            <!-- Top Header Bar -->
+             <header class="topbar">
+                <h1>Overview</h1> 
+                <div class="topbar-actions">
+                    <div class="streak-badge">🔥 4-Day Streak</div>
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+                    <div class="profile-chip">
+                        <div class="avatar">T</div>
+                        <span>Taranpreet</span>
+                    </div>
+                </div>
+             </header>
+
+             <!-- Twoo-column Bento-Grid(cards go inside this) -->
+              <div class="bento-grid">
+                <div class="col-left" id="left-column">
+                    <!-- slice 2,4,5 cards will go here -->
+
+                </div>
+                <div class="col-right" id="right-column">
+                    <!-- slice 3 and 4 cards will go here -->
+                </div>
+              </div>
+
+          </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
