@@ -1338,3 +1338,34 @@ body.dark-mode .theme-toggle {
     max-width: none;
   }
 }
+/* Bold Standout Brand Styling for Planora */
+.brand, .logo, .sidebar-header h2, .app-title {
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 55%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  filter: drop-shadow(0 2px 10px rgba(249, 115, 22, 0.25));
+}
+.icon-label-btn, #jump-analytics-btn, #jump-notes-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.1;
+  padding: 6px 10px;
+}
+
+.icon-label-btn small, #jump-analytics-btn small, #jump-notes-btn small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}

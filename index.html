@@ -28,7 +28,7 @@
       <h2>Welcome to Planora</h2>
       <p>Sign in or create an account to sync your datesheet, tasks, and notes anywhere.</p>
       <form id="login-form">
-        <input type="text" id="login-username" placeholder="Your Name (e.g., Taranpreet)" required />
+        <input type="text" id="login-username" placeholder="Your Name (e.g., Taran)" required />
         <input type="email" id="login-email" placeholder="Email address" required />
         <div style="position:relative;width:100%;">
   <input type="password" id="login-password" placeholder="Password (min 6 characters)" required style="width:100%;padding-right:42px;" />
@@ -57,10 +57,30 @@
         </svg>
       </div>
       <nav class="nav-pill">
-        <button class="nav-btn active" data-view="dashboard" title="Overview">⊞</button>
-        <button class="nav-btn" data-view="tasks" title="All Tasks & Goals">☑</button>
-        <button class="nav-btn" data-view="notes" title="Saved Sticky Notes">📝</button>
-        <button class="nav-btn" data-view="analytics" title="Study Analytics">📊</button>
+        <button type="button" id="jump-tasks-btn" class="icon-label-btn" title="Jump to Tasks">
+  <span>✅</span>
+  <small>Tasks</small>
+</button>
+
+<button type="button" id="jump-notes-btn" class="icon-label-btn" title="Jump to Study Notes">
+  <span>📝</span>
+  <small>Notes</small>
+</button>
+
+<button type="button" id="jump-analytics-btn" class="icon-label-btn" title="View 7-Day Study Graph">
+  <span>📊</span>
+  <small>Graph</small>
+</button>
+
+<button type="button" id="theme-toggle-btn" class="icon-label-btn" title="Switch Light or Dark Theme">
+  <span>🌓</span>
+  <small>Theme</small>
+</button>
+
+<button type="button" id="logout-btn" class="icon-label-btn" title="Sign Out">
+  <span>🚪</span>
+  <small>Logout</small>
+</button>
       </nav>
     </aside>
 
@@ -190,11 +210,11 @@
             <form class="add-task-form" id="add-task-form">
               <input type="text" id="task-input" placeholder="Task name..." required />
               <input type="text" id="task-subject" class="subject-input" placeholder="Subject (e.g. OS)" required />
-              <select id="task-priority" title="Priority">
-                <option value="High">High</option>
-                <option value="Medium" selected>Med</option>
-                <option value="Low">Low</option>
-              </select>
+             <select id="task-priority" aria-label="Task Priority" title="Select Task Priority">
+              <option value="low">🟢 Priority: Low</option>
+              <option value="medium" selected>🟡 Priority: Medium</option>
+              <option value="high">🔴 Priority: High</option>
+            </select>
               <button type="submit" title="Add Task">+</button>
             </form>
           </section>
