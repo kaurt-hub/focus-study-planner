@@ -7,69 +7,100 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- 1. USER LOGIN OVERLAY -->
+  <div class="login-overlay" id="login-overlay">
+    <div class="login-card">
+      <div class="brand-logo login-logo">F</div>
+      <h2>Welcome to FocusMate</h2>
+      <p>Sign in to load your personal datesheet, tasks, and study history.</p>
+      <form id="login-form">
+        <input type="text" id="login-username" placeholder="Enter your name (e.g., Taranpreet)" required />
+        <input type="password" id="login-password" placeholder="Passcode (any 4+ chars)" minlength="4" required />
+        <button type="submit" class="login-submit-btn">Enter Workspace →</button>
+      </form>
+    </div>
+  </div>
+
   <div class="app-shell">
-    <!-- Slice 1: Left Vertical Sidebar -->
+    <!-- Left Vertical Sidebar -->
     <aside class="sidebar">
       <div class="brand-logo">F</div>
       <nav class="nav-pill">
-        <button class="nav-btn active" title="Dashboard">⊞</button>
-        <button class="nav-btn" title="Schedule">📅</button>
-        <button class="nav-btn" title="Analytics">📊</button>
-        <button class="nav-btn" title="Tasks">☑</button>
+        <button class="nav-btn active" data-view="dashboard" title="Overview">⊞</button>
+        <button class="nav-btn" data-view="tasks" title="All Tasks & Goals">☑</button>
+        <button class="nav-btn" data-view="analytics" title="Study Analytics">📊</button>
       </nav>
     </aside>
 
     <!-- Main Dashboard Container -->
     <main class="dashboard">
-      <!-- Slice 1: Top Header Bar -->
+      <!-- Top Header Bar -->
       <header class="topbar">
-        <h1>Overview</h1>
+        <h1 id="page-title">Overview</h1>
         <div class="topbar-actions">
           <div class="streak-badge">🔥 4-Day Streak</div>
           <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
           <div class="profile-chip">
-            <div class="avatar">T</div>
-            <span>Taranpreet</span>
+            <div class="avatar" id="user-avatar">T</div>
+            <span id="user-display-name">Student</span>
           </div>
+          <button class="logout-btn" id="logout-btn" title="Switch User">Logout</button>
         </div>
       </header>
 
-      <!-- Two-Column Bento Grid -->
-      <div class="bento-grid">
-        <!-- LEFT COLUMN -->
-        <div class="col-left" id="left-column">
-          <!-- Slice 2: Hero Greeting & Live Exam Countdown Card -->
-          <section class="card hero-card">
-            <div class="hero-content">
-              <h2 id="greeting-text">Good morning, Taranpreet!</h2>
-              <p class="hero-subtitle">Stay focused and keep your streak alive.</p>
+      <!-- Active Goal Reminder Banner (for Weekly / Monthly Tasks) -->
+      <div class="reminder-banner hidden" id="goal-reminder-banner"></div>
 
-              <div class="exam-banner">
-                <span>🎯 <strong id="exam-title">Data Structures Mid-Term</strong>:</span>
-                <span class="days-badge" id="exam-days-left">6 Days Left</span>
-                <button class="edit-exam-btn" id="edit-exam-btn" title="Change Exam & Date">✎</button>
+      <!-- ===================================== -->
+      <!-- VIEW 1: OVERVIEW BENTO GRID           -->
+      <!-- ===================================== -->
+      <div class="bento-grid" id="dashboard-view">
+        <!-- LEFT COLUMN -->
+        <div class="col-left">
+          <!-- Hero Greeting, Smart Datesheet & Mini Exam Calendar -->
+          <section class="card hero-card">
+            <div class="hero-left-side">
+              <div class="hero-top-row">
+                <div>
+                  <h2 id="greeting-text">Good morning!</h2>
+                  <p class="hero-subtitle">Stay focused and keep your streak alive.</p>
+                </div>
+                <button class="add-exam-btn" id="add-exam-btn">+ Add Paper</button>
               </div>
+
+              <!-- Nearest exam bold on top; upcoming papers below -->
+              <div class="datesheet-list" id="datesheet-list"></div>
             </div>
 
-            <div class="date-box">
-              <span class="date-label">TODAY</span>
-              <strong id="today-day">28</strong>
-              <span id="today-month">Nov</span>
+            <!-- 3. Mini Exam Calendar -->
+            <div class="mini-calendar-box">
+              <div class="cal-header">
+                <button class="cal-nav" id="cal-prev" title="Previous Month">‹</button>
+                <strong id="cal-month-year">Nov 2026</strong>
+                <button class="cal-nav" id="cal-next" title="Next Month">›</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+              </div>
+              <div class="cal-days-grid" id="cal-days-grid"></div>
+              <div class="cal-legend"><span class="legend-dot"></span> Exam Day</div>
             </div>
           </section>
 
-          <!-- Slice 3 & 4: Middle Split Row -->
-          <div class="middle-row" id="middle-row">
-            <!-- Slice 4: Subject Study Mins Bar Chart -->
-            <section class="card chart-card">
+          <!-- Middle Row: Today's Study Summary (No full graph here) + Performance Ring -->
+          <div class="middle-row">
+            <section class="card today-study-card">
               <div class="card-header">
-                <h3>Subject Study Mins</h3>
-                <button class="quick-log-btn" id="quick-log-btn" title="Test adding 5 mins">+5m Log</button>
+                <h3>Today's Study Time</h3>
+                <button class="quick-log-btn" id="quick-log-btn">+5m Log</button>
               </div>
-              <div class="bar-chart" id="subject-chart">
-                <!-- JavaScript renders the 4 subject bars here -->
+              <div class="today-study-body">
+                <div class="today-mins-big" id="today-total-mins">0 mins</div>
+                <p class="today-mins-sub" id="today-top-subject">Start a Pomodoro session or log focus time</p>
+                <button class="view-analytics-link" id="jump-analytics-btn">View 7-Day Graph →</button>
               </div>
             </section>
+
             <section class="card performance-card">
               <h3>Task Performance</h3>
               <div class="ring-container">
@@ -82,7 +113,8 @@
               </div>
             </section>
           </div>
-          <!-- Slice 5: Quick Scratchpad / Study Notes -->
+
+          <!-- Quick Scratchpad -->
           <section class="card scratchpad-card">
             <div class="card-header">
               <h3>Quick Scratchpad</h3>
@@ -90,42 +122,36 @@
             </div>
             <textarea
               id="scratchpad-input"
-              rows="4"
+              rows="3"
               placeholder="Jot down quick formulas, revision reminders, or links..."
             ></textarea>
           </section>
         </div>
 
         <!-- RIGHT COLUMN -->
-        <div class="col-right" id="right-column">
-          <!-- Slice 3: Today's Tasks Card -->
+        <div class="col-right">
+          <!-- Today's Tasks Card (4. Free-text subject tag) -->
           <section class="card tasks-card">
             <div class="card-header">
               <h3>Today's Tasks</h3>
               <span class="task-badge" id="pending-badge">0 Pending</span>
             </div>
 
-            <ul class="task-list" id="task-list">
-              <!-- JavaScript renders task items here -->
-            </ul>
+            <ul class="task-list" id="task-list"></ul>
 
             <form class="add-task-form" id="add-task-form">
-              <input type="text" id="task-input" placeholder="Add a new study task..." required />
+              <input type="text" id="task-input" placeholder="Task name..." required />
+              <input type="text" id="task-subject" class="subject-input" placeholder="Subject (e.g. OS)" required />
               <select id="task-priority" title="Priority">
                 <option value="High">High</option>
-                <option value="Medium" selected>Medium</option>
+                <option value="Medium" selected>Med</option>
                 <option value="Low">Low</option>
               </select>
-              <select id="task-subject" title="Subject">
-                <option value="DSA">#DSA</option>
-                <option value="Web">#Web</option>
-                <option value="Math">#Math</option>
-                <option value="Core">#Core</option>
-              </select>
-              <button type="submit" id="add-task-btn" title="Add Task">+</button>
+              <button type="submit" title="Add Task">+</button>
             </form>
           </section>
-          <!-- Slice 4: Subject-Linked Pomodoro Timer -->
+
+          <!-- Subject-Linked Pomodoro Timer -->
           <section class="card pomodoro-card">
             <div class="card-header">
               <h3>Pomodoro Timer</h3>
@@ -136,12 +162,7 @@
 
             <div class="pomo-subject-row">
               <label for="pomo-subject">Subject:</label>
-              <select id="pomo-subject">
-                <option value="DSA">DSA</option>
-                <option value="Web">Web Dev</option>
-                <option value="Math">Mathematics</option>
-                <option value="Core">CS Core</option>
-              </select>
+              <input type="text" id="pomo-subject" value="DSA" placeholder="Enter subject..." />
             </div>
 
             <div class="timer-controls">
@@ -151,12 +172,85 @@
               <button class="reset-btn" id="reset-btn" title="Reset Timer">↺</button>
             </div>
           </section>
-
         </div>
       </div>
+
+      <!-- ===================================== -->
+      <!-- VIEW 2: DEDICATED TASKS & GOALS PAGE  -->
+      <!-- ===================================== -->
+      <section class="tasks-hub-view hidden" id="tasks-view">
+        <div class="tasks-hub-grid">
+          <!-- Column 1: Today's Tasks Mirror -->
+          <div class="card">
+            <div class="card-header">
+              <h3>📅 Today's Tasks</h3>
+              <span class="task-badge" id="hub-today-count">0 Tasks</span>
+            </div>
+            <ul class="task-list" id="hub-today-list"></ul>
+            <p class="hub-hint">Manage daily tasks here or on Overview.</p>
+          </div>
+
+          <!-- Column 2: Weekly Tasks + Reminder Setup -->
+          <div class="card">
+            <div class="card-header">
+              <h3>🗓️ Weekly Tasks</h3>
+              <span class="task-badge">7-Day Target</span>
+            </div>
+            <ul class="goal-list" id="weekly-goal-list"></ul>
+            <form class="goal-form" id="weekly-goal-form">
+              <input type="text" id="weekly-goal-title" placeholder="Weekly goal (e.g., Solve 15 DP problems)" required />
+              <div class="goal-form-row">
+                <input type="text" id="weekly-daily-time" placeholder="Daily time (e.g., 45 mins/day)" required />
+                <select id="weekly-reminder-freq">
+                  <option value="Every Day">Remind: Every Day</option>
+                  <option value="Once a Week">Remind: Once a Week</option>
+                </select>
+              </div>
+              <button type="submit" class="goal-add-btn">+ Add Weekly Task</button>
+            </form>
+          </div>
+
+          <!-- Column 3: Monthly Tasks + Reminder Setup -->
+          <div class="card">
+            <div class="card-header">
+              <h3>🎯 Monthly Tasks</h3>
+              <span class="task-badge">30-Day Target</span>
+            </div>
+            <ul class="goal-list" id="monthly-goal-list"></ul>
+            <form class="goal-form" id="monthly-goal-form">
+              <input type="text" id="monthly-goal-title" placeholder="Monthly goal (e.g., Finish Full-Stack Project)" required />
+              <div class="goal-form-row">
+                <input type="text" id="monthly-daily-time" placeholder="Daily time (e.g., 1 hr/day)" required />
+                <select id="monthly-reminder-freq">
+                  <option value="Every Day">Remind: Every Day</option>
+                  <option value="Once a Week">Remind: Once a Week</option>
+                </select>
+              </div>
+              <button type="submit" class="goal-add-btn">+ Add Monthly Task</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 3: ANALYTICS (7-DAY GRAPH ONLY)  -->
+      <!-- ===================================== -->
+      <section class="analytics-view hidden" id="analytics-view">
+        <div class="card analytics-card">
+          <div class="card-header">
+            <div>
+              <h3>Today & Last 7 Days Study History</h3>
+              <p class="analytics-sub">Daily focus minutes across the past week</p>
+            </div>
+            <span class="task-badge" id="weekly-total-badge">0 mins this week</span>
+          </div>
+          <div class="weekly-chart" id="weekly-chart"></div>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="script.js"></script>
 </body>
 </html>
+

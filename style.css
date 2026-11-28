@@ -1,4 +1,3 @@
-/* Theme Color Variables */
 :root {
   --bg-gradient: linear-gradient(135deg, #f9d5c5 0%, #f5e6d8 100%);
   --shell-bg: #fdfaf7;
@@ -6,6 +5,7 @@
   --text-main: #2d2d2d;
   --text-muted: #7a7a7a;
   --accent-orange: #f59e56;
+  --exam-highlight: #e11d48;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 
@@ -26,12 +26,84 @@ body {
   color: var(--text-main);
 }
 
-/* Slice 1: Main App Container */
+.hidden {
+  display: none !important;
+}
+
+/* 1. LOGIN MODAL OVERLAY */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--card-bg);
+  padding: 36px 32px;
+  border-radius: 26px;
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+.login-logo {
+  margin: 0 auto 14px;
+}
+
+.login-card h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.login-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#login-form input {
+  padding: 12px 14px;
+  border: 1px solid #e5e0db;
+  border-radius: 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+#login-form input:focus {
+  border-color: var(--accent-orange);
+}
+
+.login-submit-btn {
+  background: var(--accent-orange);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* MAIN APP SHELL */
 .app-shell {
   background: var(--shell-bg);
   width: 100%;
-  max-width: 1200px;
-  min-height: 85vh;
+  max-width: 1240px;
+  min-height: 86vh;
   border-radius: 28px;
   padding: 24px;
   display: flex;
@@ -39,7 +111,6 @@ body {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
 
-/* Left Sidebar */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -74,22 +145,21 @@ body {
   background: transparent;
   border: none;
   color: white;
-  font-size: 18px;
+  font-size: 19px;
   padding: 10px;
   border-radius: 12px;
   cursor: pointer;
 }
 
 .nav-btn.active {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.28);
 }
 
-/* Main Right Area */
 .dashboard {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .topbar {
@@ -109,7 +179,7 @@ body {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .streak-badge {
@@ -150,10 +220,35 @@ body {
   justify-content: center;
 }
 
-/* Bento Grid Layout */
+.logout-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* REMINDER BANNER FOR WEEKLY / MONTHLY TASKS */
+.reminder-banner {
+  background: #fef3c7;
+  border-left: 5px solid #f59e0b;
+  color: #78350f;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* BENTO GRID */
 .bento-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1.45fr 1fr;
   gap: 20px;
   flex: 1;
 }
@@ -165,7 +260,6 @@ body {
   gap: 20px;
 }
 
-/* Base Card Style */
 .card {
   background: var(--card-bg);
   border-radius: 20px;
@@ -173,109 +267,258 @@ body {
   box-shadow: var(--shadow);
 }
 
-/* Slice 2: Hero Greeting & Exam Countdown Card */
+/* HERO CARD + MINI CALENDAR */
 .hero-card {
   background: linear-gradient(125deg, #ffd4b8 0%, #ffe9d6 100%);
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
+  align-items: stretch;
+  gap: 18px;
 }
 
-.hero-content h2 {
-  font-size: 22px;
-  margin-bottom: 6px;
+.hero-left-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hero-left-side h2 {
+  font-size: 21px;
+  margin-bottom: 4px;
 }
 
 .hero-subtitle {
   color: #5c4b41;
-  font-size: 14px;
-  margin-bottom: 16px;
+  font-size: 13.5px;
+  margin-bottom: 12px;
 }
 
-.exam-banner {
-  background: rgba(255, 255, 255, 0.75);
-  padding: 8px 14px;
-  border-radius: 14px;
-  display: inline-flex;
+.add-exam-btn {
+  background: var(--accent-orange);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.datesheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.exam-row.nearest {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 9px 13px;
+  border-radius: 13px;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.exam-row.upcoming {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 6px 13px;
+  border-radius: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #4a3f38;
+}
+
+.exam-row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .days-badge {
   background: var(--accent-orange);
   color: white;
   font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 10px;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  white-space: nowrap;
 }
 
-.edit-exam-btn {
+.days-badge.secondary {
+  background: rgba(245, 158, 86, 0.24);
+  color: #b45309;
+}
+
+.remove-exam-btn {
   background: transparent;
   border: none;
+  color: #8c7a6b;
   cursor: pointer;
   font-size: 14px;
-  color: #5c4b41;
-  padding: 2px 6px;
-  border-radius: 6px;
 }
 
-.edit-exam-btn:hover {
-  background: rgba(0, 0, 0, 0.08);
-}
-
-.date-box {
+/* 3. MINI EXAM CALENDAR */
+.mini-calendar-box {
   background: var(--card-bg);
-  padding: 14px 20px;
   border-radius: 18px;
-  text-align: center;
-  min-width: 85px;
+  padding: 12px 14px;
+  width: 215px;
+  flex-shrink: 0;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 }
 
-.date-label {
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.cal-nav {
+  background: #f5f0eb;
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cal-weekdays,
+.cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 3px;
+}
+
+.cal-weekdays span {
   font-size: 10px;
   font-weight: 700;
-  color: var(--accent-orange);
-  letter-spacing: 1px;
-}
-
-.date-box strong {
-  font-size: 26px;
-  line-height: 1.2;
-}
-
-.date-box span:last-child {
-  font-size: 13px;
   color: var(--text-muted);
 }
 
-/* Slice 3: Middle Row & Task Performance Ring */
+.cal-day {
+  font-size: 11px;
+  padding: 4px 0;
+  border-radius: 6px;
+  color: var(--text-main);
+}
+
+.cal-day.today {
+  border: 1.5px solid var(--accent-orange);
+  font-weight: 700;
+}
+
+.cal-day.exam-day {
+  background: var(--exam-highlight);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cal-legend {
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--exam-highlight);
+  display: inline-block;
+}
+
+/* MIDDLE ROW: TODAY'S STUDY TIME SUMMARY + RING */
 .middle-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
-.performance-card h3 {
-  font-size: 16px;
-  margin-bottom: 14px;
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.quick-log-btn {
+  background: #fff3e6;
+  color: var(--accent-orange);
+  border: none;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.today-study-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.today-mins-big {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent-orange);
+}
+
+.today-mins-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.view-analytics-link {
+  margin-top: 6px;
+  background: #faf7f4;
+  border: 1px solid #e5e0db;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-main);
 }
 
 .ring-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 8px 0;
+  gap: 10px;
 }
 
 .progress-ring {
-  width: 110px;
-  height: 110px;
+  width: 105px;
+  height: 105px;
   border-radius: 50%;
   background: conic-gradient(var(--accent-orange) 0deg, #f0eae4 0deg);
   display: flex;
@@ -286,8 +529,8 @@ body {
 
 .progress-ring::before {
   content: "";
-  width: 82px;
-  height: 82px;
+  width: 78px;
+  height: 78px;
   background: var(--card-bg);
   border-radius: 50%;
   position: absolute;
@@ -295,23 +538,35 @@ body {
 
 .progress-ring span {
   position: relative;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
 }
 
 .ring-subtext {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
-/* Slice 3: Today's Tasks Card */
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
+/* SCRATCHPAD */
+.save-status {
+  font-size: 12px;
+  color: #16a34a;
+  font-weight: 600;
 }
 
+.scratchpad-card textarea {
+  width: 100%;
+  border: 1px solid #e5e0db;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  resize: vertical;
+  outline: none;
+  background: #faf7f4;
+  color: var(--text-main);
+}
+
+/* TASKS CARD */
 .task-badge {
   background: #fff3e6;
   color: var(--accent-orange);
@@ -325,35 +580,28 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-height: 240px;
+  gap: 9px;
+  max-height: 230px;
   overflow-y: auto;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .task-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 9px 12px;
   background: #faf7f4;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .task-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   flex: 1;
-}
-
-.task-left input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--accent-orange);
-  cursor: pointer;
 }
 
 .task-item.done .task-text {
@@ -364,13 +612,13 @@ body {
 .task-tags {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .pill {
   font-size: 11px;
   font-weight: 600;
-  padding: 3px 8px;
+  padding: 3px 7px;
   border-radius: 8px;
 }
 
@@ -388,31 +636,29 @@ body {
   border: none;
   color: #a3a3a3;
   cursor: pointer;
-  font-size: 15px;
-  padding: 2px 6px;
 }
 
-.delete-task-btn:hover {
-  color: #dc2626;
-}
-
-/* Add Task Form */
 .add-task-form {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 .add-task-form input {
   flex: 1;
-  padding: 9px 12px;
+  min-width: 0;
+  padding: 9px 10px;
   border: 1px solid #e5e0db;
   border-radius: 12px;
-  font-size: 13px;
+  font-size: 12.5px;
   outline: none;
 }
 
+.add-task-form .subject-input {
+  max-width: 95px;
+}
+
 .add-task-form select {
-  padding: 8px;
+  padding: 8px 6px;
   border: 1px solid #e5e0db;
   border-radius: 12px;
   font-size: 12px;
@@ -423,75 +669,22 @@ body {
   background: var(--accent-orange);
   color: white;
   border: none;
-  width: 36px;
+  width: 34px;
+  flex-shrink: 0;
   border-radius: 12px;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: bold;
   cursor: pointer;
 }
 
-/* Slice 4: Subject Study Bar Chart */
-.quick-log-btn {
-  background: #fff3e6;
-  color: var(--accent-orange);
-  border: none;
-  padding: 4px 10px;
-  border-radius: 10px;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.quick-log-btn:hover {
-  background: var(--accent-orange);
-  color: white;
-}
-
-.bar-chart {
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  height: 145px;
-  padding-top: 16px;
-  border-bottom: 1px solid #f0eae4;
-}
-
-.bar-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  height: 100%;
-  justify-content: flex-end;
-  flex: 1;
-}
-
-.bar-value {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.bar-fill {
-  width: 24px;
-  border-radius: 8px 8px 4px 4px;
-  transition: height 0.3s ease;
-  min-height: 8px;
-}
-
-.bar-label {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* Slice 4: Pomodoro Timer Card */
+/* POMODORO CARD */
 .pomodoro-card {
   background: linear-gradient(135deg, #ffe29f 0%, #ffa99f 100%);
   text-align: center;
 }
 
 .pomo-status {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.7);
   padding: 4px 10px;
   border-radius: 12px;
   font-size: 12px;
@@ -499,10 +692,10 @@ body {
 }
 
 .timer-display {
-  font-size: 44px;
+  font-size: 42px;
   font-weight: 800;
   letter-spacing: 2px;
-  margin: 10px 0 14px;
+  margin: 8px 0 12px;
   color: #2d2d2d;
 }
 
@@ -511,18 +704,19 @@ body {
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   font-size: 13px;
   font-weight: 600;
 }
 
-.pomo-subject-row select {
-  padding: 6px 12px;
-  border-radius: 12px;
+.pomo-subject-row input {
+  width: 130px;
+  padding: 6px 10px;
+  border-radius: 10px;
   border: none;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   font-weight: 600;
-  cursor: pointer;
+  text-align: center;
 }
 
 .timer-controls {
@@ -534,8 +728,8 @@ body {
 
 .circle-btn,
 .reset-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.85);
@@ -548,42 +742,176 @@ body {
   background: #2d2d2d;
   color: white;
   border: none;
-  padding: 10px 28px;
+  padding: 10px 26px;
   border-radius: 16px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.start-btn:hover {
-  opacity: 0.9;
+/* 5. DEDICATED TASKS & GOALS HUB PAGE */
+.tasks-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  flex: 1;
 }
 
-/* Slice 5: Quick Scratchpad Card */
-.save-status {
+.hub-hint {
   font-size: 12px;
-  color: #16a34a;
+  color: var(--text-muted);
+}
+
+.goal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+
+.goal-item {
+  background: #faf7f4;
+  padding: 11px 12px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.goal-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
-.scratchpad-card textarea {
-  width: 100%;
+.goal-item.done .goal-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.goal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.goal-chip {
+  background: #fff3e6;
+  color: #b45309;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.goal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goal-form input,
+.goal-form select {
+  padding: 9px 10px;
   border: 1px solid #e5e0db;
-  border-radius: 14px;
-  padding: 12px;
-  font-size: 14px;
-  line-height: 1.5;
-  resize: vertical;
-  outline: none;
-  background: #faf7f4;
-  color: var(--text-main);
+  border-radius: 11px;
+  font-size: 12.5px;
+  background: white;
 }
 
-.scratchpad-card textarea:focus {
-  border-color: var(--accent-orange);
+.goal-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
 }
 
-/* Slice 5: Dark Mode Theme Overrides */
+.goal-add-btn {
+  background: var(--accent-orange);
+  color: white;
+  border: none;
+  padding: 9px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ANALYTICS VIEW */
+.analytics-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.analytics-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.weekly-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 280px;
+  padding: 24px 12px 0;
+  border-bottom: 2px solid #f0eae4;
+  gap: 16px;
+}
+
+.week-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  flex: 1;
+  gap: 8px;
+}
+
+.bar-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.week-bar-fill {
+  width: 42px;
+  border-radius: 12px 12px 4px 4px;
+  background: #ffd4b8;
+  transition: height 0.35s ease;
+  min-height: 10px;
+}
+
+.week-bar-col.today .week-bar-fill {
+  background: var(--accent-orange);
+}
+
+.week-bar-col.today .week-day-label {
+  color: var(--accent-orange);
+  font-weight: 800;
+}
+
+.week-day-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* DARK MODE */
 body.dark-mode {
   --bg-gradient: linear-gradient(135deg, #18181b 0%, #27272a 100%);
   --shell-bg: #1f1f23;
@@ -594,9 +922,13 @@ body.dark-mode {
 }
 
 body.dark-mode .task-item,
+body.dark-mode .goal-item,
 body.dark-mode .scratchpad-card textarea,
 body.dark-mode .add-task-form input,
-body.dark-mode .add-task-form select {
+body.dark-mode .add-task-form select,
+body.dark-mode .goal-form input,
+body.dark-mode .goal-form select,
+body.dark-mode .view-analytics-link {
   background: #323239;
   color: #f4f4f5;
   border-color: #3f3f46;
@@ -607,7 +939,3 @@ body.dark-mode .pomodoro-card {
   color: #2d2d2d;
 }
 
-body.dark-mode .theme-toggle {
-  background: #323239;
-  color: #f4f4f5;
-}
