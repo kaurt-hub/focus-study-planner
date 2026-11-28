@@ -3,20 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FocusMate | Study Planner</title>
+  <title>Planora | Study Planner</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f97316" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M17 23 C23 21 28 22 32 25 C36 22 41 21 47 23 L47 44 C41 42 36 43 32 46 C28 43 23 42 17 44 Z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cline x1='32' y1='25' x2='32' y2='46' stroke='white' stroke-width='2.8'/%3E%3Cpath d='M32 11 L33.5 15.5 L38 17 L33.5 18.5 L32 23 L30.5 18.5 L26 17 L30.5 15.5 Z' fill='%23fef08a'/%3E%3C/svg%3E"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- USER LOGIN OVERLAY -->
   <div class="login-overlay" id="login-overlay">
     <div class="login-card">
-      <div class="brand-logo login-logo">F</div>
-      <h2>Welcome to FocusMate</h2>
-      <p>Sign in to load your personal datesheet, tasks, and study history.</p>
+      <div class="brand-logo login-logo" aria-label="Planora Logo">
+        <svg viewBox="0 0 64 64" width="30" height="30">
+          <path d="M14 23 C21 20 27 21 32 25 C37 21 43 20 50 23 L50 46 C43 43 37 44 32 48 C27 44 21 43 14 46 Z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="32" y1="25" x2="32" y2="48" stroke="white" stroke-width="3.2"/>
+          <path d="M32 9 L34 15 L40 17 L34 19 L32 25 L30 19 L24 17 L30 15 Z" fill="#fef08a"/>
+        </svg>
+      </div>
+      <h2>Welcome to Planora</h2>
+      <p>Sign in or create an account to sync your datesheet, tasks, and notes anywhere.</p>
       <form id="login-form">
-        <input type="text" id="login-username" placeholder="Enter your name (e.g., Taranpreet)" required />
-        <input type="password" id="login-password" placeholder="Passcode (any 4+ chars)" minlength="4" required />
-        <button type="submit" class="login-submit-btn">Enter Workspace →</button>
+        <input type="text" id="login-username" placeholder="Your Name (e.g., Taranpreet)" required />
+        <input type="email" id="login-email" placeholder="Email address" required />
+        <input type="password" id="login-password" placeholder="Password (6+ characters)" minlength="6" required />
+        <button type="submit" class="login-submit-btn">Enter Planora →</button>
       </form>
     </div>
   </div>
@@ -25,7 +40,13 @@
   <div class="app-shell">
     <!-- Left Vertical Sidebar -->
     <aside class="sidebar">
-      <div class="brand-logo">F</div>
+      <div class="brand-logo" title="Planora">
+        <svg viewBox="0 0 64 64" width="28" height="28">
+          <path d="M14 23 C21 20 27 21 32 25 C37 21 43 20 50 23 L50 46 C43 43 37 44 32 48 C27 44 21 43 14 46 Z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="32" y1="25" x2="32" y2="48" stroke="white" stroke-width="3.2"/>
+          <path d="M32 9 L34 15 L40 17 L34 19 L32 25 L30 19 L24 17 L30 15 Z" fill="#fef08a"/>
+        </svg>
+      </div>
       <nav class="nav-pill">
         <button class="nav-btn active" data-view="dashboard" title="Overview">⊞</button>
         <button class="nav-btn" data-view="tasks" title="All Tasks & Goals">☑</button>
@@ -38,19 +59,23 @@
     <main class="dashboard">
       <!-- Top Header Bar -->
       <header class="topbar">
-        <h1 id="page-title">Overview</h1>
+        <div class="topbar-brand-group">
+          <h1 id="page-title">Overview</h1>
+          <span class="brand-tag">Planora</span>
+        </div>
         <div class="topbar-actions">
-          <div class="streak-badge" id="streak-badge">🔥 1-Day Streak</div>
+          <button class="install-app-btn hidden" id="install-app-btn">📲 Install App</button>
+          <div class="streak-badge" id="streak-badge">🔥 0-Day Streak</div>
           <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
           <div class="profile-chip">
-            <div class="avatar" id="user-avatar">T</div>
+            <div class="avatar" id="user-avatar">P</div>
             <span id="user-display-name">Student</span>
           </div>
-          <button class="logout-btn" id="logout-btn" title="Switch User">Logout</button>
+          <button class="logout-btn" id="logout-btn" title="Sign Out">Logout</button>
         </div>
       </header>
 
-      <!-- Active Goal Reminder Banner (for Weekly / Monthly Tasks) -->
+      <!-- Active Goal Reminder Banner -->
       <div class="reminder-banner hidden" id="goal-reminder-banner"></div>
 
       <!-- ===================================== -->
@@ -70,7 +95,6 @@
                 <button class="add-exam-btn" id="add-exam-btn">+ Add Paper</button>
               </div>
 
-              <!-- Nearest exam bold on top; upcoming papers below -->
               <div class="datesheet-list" id="datesheet-list"></div>
             </div>
 
@@ -145,7 +169,7 @@
 
         <!-- RIGHT COLUMN -->
         <div class="col-right">
-          <!-- Today's Tasks Card (Free-text subject tag) -->
+          <!-- Today's Tasks Card -->
           <section class="card tasks-card">
             <div class="card-header">
               <h3>Today's Tasks</h3>

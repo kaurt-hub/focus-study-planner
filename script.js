@@ -1,12 +1,38 @@
 // ==========================================
-// 1. USER LOGIN & SESSION STORAGE
+// 1. SUPABASE CLOUD CLIENT & PWA INSTALL PROMPT
 // ==========================================
 
-let currentUser = localStorage.getItem("focusCurrentUser") || "";
+const SUPABASE_URL = "https://bttrhyfntdyjpmahrvzw.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_qqs4yJt8dhlEi3ZMEoR7Hg_erGuMnlT";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-function userKey(key) {
-  return `${currentUser}_${key}`;
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById("install-app-btn");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  installBtn.classList.remove("hidden");
+});
+
+installBtn.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installBtn.classList.add("hidden");
+});
+
+// ==========================================
+// 2. REAL USER AUTHENTICATION (SUPABASE)
+// ==========================================
+
+let currentUserObj = null;
+let currentUser = "";
 
 function getFutureDateStr(daysFromNow) {
   const d = new Date();
@@ -14,42 +40,63 @@ function getFutureDateStr(daysFromNow) {
   return d.toISOString().split("T")[0];
 }
 
-function initUserSession() {
+async function initUserSession() {
+  const { data: { session } } = await sb.auth.getSession();
   const overlay = document.getElementById("login-overlay");
-  if (!currentUser) {
+
+  if (!session) {
     overlay.classList.remove("hidden");
     return;
   }
+
+  currentUserObj = session.user;
+  currentUser = currentUserObj.user_metadata?.full_name || currentUserObj.email.split("@")[0];
 
   overlay.classList.add("hidden");
   document.getElementById("user-display-name").textContent = currentUser;
   document.getElementById("user-avatar").textContent = currentUser.charAt(0).toUpperCase();
 
+  // Record active user timestamp for Admin Console
+  await sb.from("profiles").upsert({
+    id: currentUserObj.id,
+    email: currentUserObj.email,
+    full_name: currentUser,
+    last_active: new Date().toISOString()
+  });
+
   updateGreetingAndScenery();
-  loadUserData();
+  await loadUserData();
   renderAll();
 }
 
-document.getElementById("login-form").addEventListener("submit", (e) => {
+document.getElementById("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const username = document.getElementById("login-username").value.trim();
-  if (!username) return;
+  const fullName = document.getElementById("login-username").value.trim();
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
 
-  currentUser = username;
-  localStorage.setItem("focusCurrentUser", currentUser);
+  let { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    const signUpRes = await sb.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName } }
+    });
+    if (signUpRes.error) {
+      alert(signUpRes.error.message);
+      return;
+    }
+  }
   initUserSession();
 });
 
-document.getElementById("logout-btn").addEventListener("click", () => {
-  localStorage.removeItem("focusCurrentUser");
-  currentUser = "";
-  document.getElementById("login-username").value = "";
-  document.getElementById("login-password").value = "";
-  document.getElementById("login-overlay").classList.remove("hidden");
+document.getElementById("logout-btn").addEventListener("click", async () => {
+  await sb.auth.signOut();
+  location.reload();
 });
 
 // ==========================================
-// 2. 3-TIME SCENERY & GREETING (DAY / EVENING / NIGHT)
+// 3. 3-TIME SCENERY & GREETING (DAY / EVENING / NIGHT)
 // ==========================================
 
 function updateGreetingAndScenery() {
@@ -78,7 +125,7 @@ function updateGreetingAndScenery() {
 }
 
 // ==========================================
-// 3. USER DATA STATE & DYNAMIC STREAK
+// 4. CLEAN EMPTY STATE (NO DEMO DATA) & CLOUD SYNC
 // ==========================================
 
 let exams = [];
@@ -91,56 +138,37 @@ let todaySubjectMins = {};
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 
-function loadUserData() {
-  exams = JSON.parse(localStorage.getItem(userKey("exams"))) || [
-    { id: 1, title: "Data Structures Mid-Term", date: getFutureDateStr(3) },
-    { id: 2, title: "Orientation to Computing (CSE111)", date: getFutureDateStr(6) },
-    { id: 3, title: "Engineering Mathematics", date: getFutureDateStr(10) }
-  ];
+async function loadUserData() {
+  const { data } = await sb
+    .from("user_workspace")
+    .select("*")
+    .eq("user_id", currentUserObj.id)
+    .single();
 
-  tasks = JSON.parse(localStorage.getItem(userKey("tasks"))) || [
-    { id: 1, text: "Revise Binary Trees", subject: "DSA", priority: "High", done: false },
-    { id: 2, text: "Finish FocusMate Features", subject: "Web", priority: "Medium", done: true }
-  ];
-
-  weeklyGoals = JSON.parse(localStorage.getItem(userKey("weeklyGoals"))) || [
-    { id: 101, title: "Solve 15 Graph Problems", dailyTime: "45 mins/day", frequency: "Every Day", done: false }
-  ];
-
-  monthlyGoals = JSON.parse(localStorage.getItem(userKey("monthlyGoals"))) || [
-    { id: 201, title: "Build Full-Stack Portfolio Project", dailyTime: "1 hr/day", frequency: "Once a Week", done: false }
-  ];
-
-  savedNotes = JSON.parse(localStorage.getItem(userKey("savedNotes"))) || [
-    {
-      id: 1,
-      title: "DSA Quick Tip",
-      content: "Binary Search time complexity is O(log n) — always check mid = low + (high - low) / 2!",
-      date: getFutureDateStr(0)
-    },
-    {
-      id: 2,
-      title: "Pomodoro Rule",
-      content: "25 mins deep focus + 5 mins walk away from screens.",
-      date: getFutureDateStr(0)
-    }
-  ];
-
-  const todayKey = getFutureDateStr(0);
-  dailyHistory = JSON.parse(localStorage.getItem(userKey("dailyHistory"))) || {
-    [getFutureDateStr(-6)]: 45,
-    [getFutureDateStr(-5)]: 70,
-    [getFutureDateStr(-4)]: 30,
-    [getFutureDateStr(-3)]: 90,
-    [getFutureDateStr(-2)]: 60,
-    [getFutureDateStr(-1)]: 80,
-    [todayKey]: 50
-  };
-
-  todaySubjectMins = JSON.parse(localStorage.getItem(userKey("todaySubjectMins"))) || { DSA: 50 };
-
-  document.getElementById("scratchpad-input").value = localStorage.getItem(userKey("scratchpad")) || "";
+  exams = data?.exams || [];
+  tasks = data?.tasks || [];
+  weeklyGoals = data?.weekly_goals || [];
+  monthlyGoals = data?.monthly_goals || [];
+  savedNotes = data?.saved_notes || [];
+  dailyHistory = data?.daily_history || {};
+  todaySubjectMins = data?.today_subject_mins || {};
+  document.getElementById("scratchpad-input").value = data?.scratchpad || "";
   applyPaperStyle();
+}
+
+async function syncWorkspaceToCloud() {
+  if (!currentUserObj) return;
+  await sb.from("user_workspace").upsert({
+    user_id: currentUserObj.id,
+    exams,
+    tasks,
+    weekly_goals: weeklyGoals,
+    monthly_goals: monthlyGoals,
+    saved_notes: savedNotes,
+    daily_history: dailyHistory,
+    today_subject_mins: todaySubjectMins,
+    scratchpad: document.getElementById("scratchpad-input").value
+  });
 }
 
 function updateStreakBadge() {
@@ -170,11 +198,11 @@ function renderAll() {
 }
 
 // ==========================================
-// 4. DATESHEET QUEUE + MINI EXAM CALENDAR
+// 5. DATESHEET QUEUE + MINI EXAM CALENDAR
 // ==========================================
 
 function saveExams() {
-  localStorage.setItem(userKey("exams"), JSON.stringify(exams));
+  syncWorkspaceToCloud();
 }
 
 function renderDatesheet() {
@@ -194,7 +222,7 @@ function renderDatesheet() {
     .sort((a, b) => a.diffDays - b.diffDays);
 
   if (upcomingExams.length === 0) {
-    container.innerHTML = `<div class="exam-row nearest"><span>🎉 No upcoming exams! Click "+ Add Paper" to add your datesheet.</span></div>`;
+    container.innerHTML = `<div class="exam-row nearest"><span>📅 No upcoming exams yet — click "+ Add Paper" to add your datesheet.</span></div>`;
     return;
   }
 
@@ -290,11 +318,11 @@ document.getElementById("cal-next").addEventListener("click", () => {
 });
 
 // ==========================================
-// 5. TODAY'S TASKS (FREE-TEXT SUBJECT) & RING
+// 6. TODAY'S TASKS & PERFORMANCE RING
 // ==========================================
 
 function saveTasks() {
-  localStorage.setItem(userKey("tasks"), JSON.stringify(tasks));
+  syncWorkspaceToCloud();
 }
 
 function updatePerformanceRing() {
@@ -319,6 +347,10 @@ function renderTasks() {
   const list2 = document.getElementById("hub-today-list");
   list1.innerHTML = "";
   list2.innerHTML = "";
+
+  if (tasks.length === 0) {
+    list1.innerHTML = `<li class="hub-hint">No tasks added for today yet. Add your first study task below!</li>`;
+  }
 
   tasks.forEach(task => {
     const html = `
@@ -374,12 +406,11 @@ document.getElementById("add-task-form").addEventListener("submit", (e) => {
 });
 
 // ==========================================
-// 6. WEEKLY & MONTHLY GOALS + REMINDERS
+// 7. WEEKLY & MONTHLY GOALS + REMINDERS
 // ==========================================
 
 function saveGoals() {
-  localStorage.setItem(userKey("weeklyGoals"), JSON.stringify(weeklyGoals));
-  localStorage.setItem(userKey("monthlyGoals"), JSON.stringify(monthlyGoals));
+  syncWorkspaceToCloud();
 }
 
 function renderGoals() {
@@ -472,18 +503,18 @@ function updateGoalReminders() {
 }
 
 // ==========================================
-// 7. 3-TUNE MUSICAL ALARM, POMODORO & 7-DAY GRAPH
+// 8. 3-TUNE MUSICAL ALARM, POMODORO & 7-DAY GRAPH
 // ==========================================
 
-let soundEnabled = localStorage.getItem("focusSoundAlarm") !== "false";
-let selectedTune = localStorage.getItem("focusSelectedTune") || "chime";
+let soundEnabled = localStorage.getItem("planoraSoundAlarm") !== "false";
+let selectedTune = localStorage.getItem("planoraSelectedTune") || "chime";
 
 const tuneSelectEl = document.getElementById("alarm-tune-select");
 tuneSelectEl.value = selectedTune;
 
 tuneSelectEl.addEventListener("change", () => {
   selectedTune = tuneSelectEl.value;
-  localStorage.setItem("focusSelectedTune", selectedTune);
+  localStorage.setItem("planoraSelectedTune", selectedTune);
 });
 
 function updateSoundButton() {
@@ -541,7 +572,7 @@ function playSelectedTune(forcePlay = false) {
 
 document.getElementById("sound-toggle-btn").addEventListener("click", () => {
   soundEnabled = !soundEnabled;
-  localStorage.setItem("focusSoundAlarm", soundEnabled);
+  localStorage.setItem("planoraSoundAlarm", soundEnabled);
   updateSoundButton();
 });
 
@@ -561,6 +592,9 @@ function renderTodaySummary() {
     entries.sort((a, b) => b[1] - a[1]);
     document.getElementById("today-top-subject").textContent =
       `Top focus today: ${entries[0][0]} (${entries[0][1]} mins)`;
+  } else {
+    document.getElementById("today-top-subject").textContent =
+      "Start a Pomodoro session or log focus time";
   }
 }
 
@@ -569,9 +603,7 @@ function logStudyMinutes(subject, minsToAdd) {
   dailyHistory[todayKey] = (dailyHistory[todayKey] || 0) + minsToAdd;
   todaySubjectMins[subject] = (todaySubjectMins[subject] || 0) + minsToAdd;
 
-  localStorage.setItem(userKey("dailyHistory"), JSON.stringify(dailyHistory));
-  localStorage.setItem(userKey("todaySubjectMins"), JSON.stringify(todaySubjectMins));
-
+  syncWorkspaceToCloud();
   renderTodaySummary();
   renderWeeklyChart();
   updateStreakBadge();
@@ -678,7 +710,7 @@ document.getElementById("quick-log-btn").addEventListener("click", () => {
 });
 
 // ==========================================
-// 8. LINED / PLAIN WHITE NOTEPAD + STICKY NOTES WALL
+// 9. LINED / PLAIN WHITE NOTEPAD + STICKY NOTES WALL
 // ==========================================
 
 const scratchpad = document.getElementById("scratchpad-input");
@@ -686,7 +718,8 @@ const noteTitleInput = document.getElementById("note-title-input");
 const notepadCard = document.getElementById("notepad-card");
 const paperStyleBtn = document.getElementById("paper-style-btn");
 
-let paperStyle = localStorage.getItem("focusPaperStyle") || "lined";
+let paperStyle = localStorage.getItem("planoraPaperStyle") || "lined";
+let scratchpadSaveTimeout = null;
 
 function applyPaperStyle() {
   if (paperStyle === "plain") {
@@ -704,12 +737,13 @@ function applyPaperStyle() {
 
 paperStyleBtn.addEventListener("click", () => {
   paperStyle = paperStyle === "lined" ? "plain" : "lined";
-  localStorage.setItem("focusPaperStyle", paperStyle);
+  localStorage.setItem("planoraPaperStyle", paperStyle);
   applyPaperStyle();
 });
 
 scratchpad.addEventListener("input", () => {
-  localStorage.setItem(userKey("scratchpad"), scratchpad.value);
+  clearTimeout(scratchpadSaveTimeout);
+  scratchpadSaveTimeout = setTimeout(() => syncWorkspaceToCloud(), 800);
 });
 
 function renderStickyNotes() {
@@ -756,11 +790,10 @@ document.getElementById("save-note-btn").addEventListener("click", () => {
     content,
     date: getFutureDateStr(0)
   });
-  localStorage.setItem(userKey("savedNotes"), JSON.stringify(savedNotes));
 
   noteTitleInput.value = "";
   scratchpad.value = "";
-  localStorage.setItem(userKey("scratchpad"), "");
+  syncWorkspaceToCloud();
   renderStickyNotes();
   switchView("notes");
 });
@@ -770,18 +803,18 @@ function loadSavedNote(id) {
   if (!found) return;
   noteTitleInput.value = found.title;
   scratchpad.value = found.content;
-  localStorage.setItem(userKey("scratchpad"), scratchpad.value);
+  syncWorkspaceToCloud();
   switchView("dashboard");
 }
 
 function deleteSavedNote(id) {
   savedNotes = savedNotes.filter(n => n.id !== id);
-  localStorage.setItem(userKey("savedNotes"), JSON.stringify(savedNotes));
+  syncWorkspaceToCloud();
   renderStickyNotes();
 }
 
 // ==========================================
-// 9. SIDEBAR NAVIGATION & DARK MODE
+// 10. SIDEBAR NAVIGATION & DARK MODE
 // ==========================================
 
 function switchView(viewName) {
@@ -814,7 +847,7 @@ document.getElementById("jump-notes-btn").addEventListener("click", () => switch
 document.getElementById("back-to-notepad-btn").addEventListener("click", () => switchView("dashboard"));
 
 const themeToggleBtn = document.getElementById("theme-toggle");
-if (localStorage.getItem("focusDarkMode") === "true") {
+if (localStorage.getItem("planoraDarkMode") === "true") {
   document.body.classList.add("dark-mode");
   themeToggleBtn.textContent = "☀️";
 }
@@ -822,7 +855,7 @@ if (localStorage.getItem("focusDarkMode") === "true") {
 themeToggleBtn.addEventListener("click", () => {
   document.body.classList.toggle("dark-mode");
   const isDark = document.body.classList.contains("dark-mode");
-  localStorage.setItem("focusDarkMode", isDark);
+  localStorage.setItem("planoraDarkMode", isDark);
   themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
 });
 

@@ -1,5 +1,4 @@
 :root {
-  /* Warm Apricot-Orange Dominant + Pastel Pink Sunset Gradient */
   --bg-gradient: linear-gradient(135deg, #fed7aa 0%, #fdba74 42%, #fbcfe8 100%);
   --shell-bg: #fffaf6;
   --card-bg: #ffffff;
@@ -160,13 +159,12 @@ body.dark-mode .app-shell::before {
   height: 48px;
   background: linear-gradient(135deg, #f97316, #f472b6);
   color: white;
-  font-size: 20px;
-  font-weight: bold;
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
 }
 
 .nav-pill {
@@ -213,8 +211,25 @@ body.dark-mode .app-shell::before {
   gap: 12px;
 }
 
+.topbar-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .topbar h1 {
   font-size: 20px;
+}
+
+.brand-tag {
+  background: linear-gradient(135deg, #ffedd5, #fce7f3);
+  color: #c2410c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  text-transform: uppercase;
 }
 
 .topbar-actions {
@@ -222,6 +237,17 @@ body.dark-mode .app-shell::before {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.install-app-btn {
+  background: linear-gradient(135deg, #f97316, #f472b6);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .streak-badge {
@@ -623,16 +649,13 @@ body.dark-mode .app-shell::before {
   color: var(--text-muted);
 }
 
-/* ========================================== */
 /* STUDY NOTEPAD (LINED OR PLAIN WHITE OPTION) */
-/* ========================================== */
 .notepad-card {
   background: linear-gradient(135deg, #fff7ed 0%, #fdf2f8 100%);
   border: 1px solid #fed7aa;
   transition: all 0.25s ease;
 }
 
-/* Plain White Notepad Mode */
 .notepad-card.plain-mode {
   background: #ffffff;
   border-color: #f3e8e2;
@@ -679,7 +702,6 @@ body.dark-mode .app-shell::before {
   white-space: nowrap;
 }
 
-/* Option A: Ruled Lined Paper */
 .ruled-paper {
   width: 100%;
   border: 1px solid #fed7aa;
@@ -696,7 +718,6 @@ body.dark-mode .app-shell::before {
     repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, #fde6d8 25px, #fde6d8 26px);
 }
 
-/* Option B: Clean Plain White Paper */
 .plain-paper {
   width: 100%;
   border: 1px solid #e5e0db;
@@ -729,13 +750,7 @@ body.dark-mode .app-shell::before {
   cursor: pointer;
 }
 
-.view-sticky-wall-btn:hover {
-  background: #ffedd5;
-}
-
-/* ========================================== */
-/* CUTE STICKY NOTES WALL PAGE (📝 NAV TAB)   */
-/* ========================================== */
+/* CUTE STICKY NOTES WALL PAGE */
 .notes-wall-view {
   flex: 1;
   display: flex;
@@ -769,7 +784,6 @@ body.dark-mode .app-shell::before {
   color: #2d2422;
 }
 
-/* Cute translucent washi-tape strip on top of each sticky note */
 .sticky-note::before {
   content: "";
   position: absolute;
@@ -796,12 +810,11 @@ body.dark-mode .app-shell::before {
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.13);
 }
 
-/* 5 Cute Pastel Sticky Note Colors */
-.sticky-color-0 { background: #fef08a; } /* Butter Yellow */
-.sticky-color-1 { background: #fed7aa; } /* Warm Apricot */
-.sticky-color-2 { background: #fbcfe8; } /* Pastel Rose Pink */
-.sticky-color-3 { background: #bbf7d0; } /* Soft Mint */
-.sticky-color-4 { background: #e9d5ff; } /* Pastel Lavender */
+.sticky-color-0 { background: #fef08a; }
+.sticky-color-1 { background: #fed7aa; }
+.sticky-color-2 { background: #fbcfe8; }
+.sticky-color-3 { background: #bbf7d0; }
+.sticky-color-4 { background: #e9d5ff; }
 
 .sticky-note-header {
   display: flex;
