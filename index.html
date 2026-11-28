@@ -33,19 +33,39 @@
                 </div>
              </header>
 
-             <!-- Twoo-column Bento-Grid(cards go inside this) -->
-              <div class="bento-grid">
-                <div class="col-left" id="left-column">
-                    <!-- slice 2,4,5 cards will go here -->
+             <!-- Two-Column Bento Grid -->
+      <div class="bento-grid">
+        <div class="col-left" id="left-column">
+          <!-- Slice 2: Hero Greeting & Live Exam Countdown Card -->
+          <section class="card hero-card">
+            <div class="hero-content">
+              <h2 id="greeting-text">Good morning, Taranpreet!</h2>
+              <p class="hero-subtitle">Stay focused and keep your streak alive.</p>
 
-                </div>
-                <div class="col-right" id="right-column">
-                    <!-- slice 3 and 4 cards will go here -->
-                </div>
+              <div class="exam-banner">
+                <span>🎯 <strong id="exam-title">Data Structures Mid-Term</strong>:</span>
+                <span class="days-badge" id="exam-days-left">6 Days Left</span>
+                <button class="edit-exam-btn" id="edit-exam-btn" title="Change Exam & Date">✎</button>
               </div>
+            </div>
 
-          </main>
-    </div>
-    <script src="script.js"></script>
+            <div class="date-box">
+              <span class="date-label">TODAY</span>
+              <strong id="today-day">28</strong>
+              <span id="today-month">Nov</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-right" id="right-column">
+          <!-- Slice 3 & 4 cards will go here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
+
+             
