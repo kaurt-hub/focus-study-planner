@@ -1,40 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Focus Study Planner</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusMate | Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="app-shell">
-        <!-- left vertical sidebar -->
-         <aside class="sidebar">
-            <div class="brand-logo">F</div>
-            <nav class="nav-side-menu">
-                <button class="menu-item selected" title="Dashboard">⊞</button>
-                <button class="menu-item" title="Schedule">📅</button>
-                <button class="menu-item" title="Analytics">📊</button>
-                <button class="menu-item" title="Tasks">☑</button>
-            </nav>
-         </aside>
-         <!-- Main Dashboard Container -->
-          <main class="dashboard">
-            <!-- Top Header Bar -->
-             <header class="topbar">
-                <h1>Overview</h1> 
-                <div class="topbar-actions">
-                    <div class="streak-badge">🔥 4-Day Streak</div>
-                    <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
-                    <div class="profile-chip">
-                        <div class="avatar">T</div>
-                        <span>Taranpreet</span>
-                    </div>
-                </div>
-             </header>
+  <div class="app-shell">
+    <!-- Slice 1: Left Vertical Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-logo">F</div>
+      <nav class="nav-pill">
+        <button class="nav-btn active" title="Dashboard">⊞</button>
+        <button class="nav-btn" title="Schedule">📅</button>
+        <button class="nav-btn" title="Analytics">📊</button>
+        <button class="nav-btn" title="Tasks">☑</button>
+      </nav>
+    </aside>
 
-             <!-- Two-Column Bento Grid -->
+    <!-- Main Dashboard Container -->
+    <main class="dashboard">
+      <!-- Slice 1: Top Header Bar -->
+      <header class="topbar">
+        <h1>Overview</h1>
+        <div class="topbar-actions">
+          <div class="streak-badge">🔥 4-Day Streak</div>
+          <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+          <div class="profile-chip">
+            <div class="avatar">T</div>
+            <span>Taranpreet</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Two-Column Bento Grid -->
       <div class="bento-grid">
+        <!-- LEFT COLUMN -->
         <div class="col-left" id="left-column">
           <!-- Slice 2: Hero Greeting & Live Exam Countdown Card -->
           <section class="card hero-card">
@@ -55,10 +57,52 @@
               <span id="today-month">Nov</span>
             </div>
           </section>
+
+          <!-- Slice 3 & 4: Middle Split Row -->
+          <div class="middle-row" id="middle-row">
+            <section class="card performance-card">
+              <h3>Task Performance</h3>
+              <div class="ring-container">
+                <div class="progress-ring" id="progress-ring">
+                  <span id="progress-percent">0%</span>
+                </div>
+                <p class="ring-subtext">
+                  <strong id="completed-tasks">0</strong> of <strong id="total-tasks">0</strong> tasks completed
+                </p>
+              </div>
+            </section>
+          </div>
         </div>
 
+        <!-- RIGHT COLUMN -->
         <div class="col-right" id="right-column">
-          <!-- Slice 3 & 4 cards will go here -->
+          <!-- Slice 3: Today's Tasks Card -->
+          <section class="card tasks-card">
+            <div class="card-header">
+              <h3>Today's Tasks</h3>
+              <span class="task-badge" id="pending-badge">0 Pending</span>
+            </div>
+
+            <ul class="task-list" id="task-list">
+              <!-- JavaScript renders task items here -->
+            </ul>
+
+            <form class="add-task-form" id="add-task-form">
+              <input type="text" id="task-input" placeholder="Add a new study task..." required />
+              <select id="task-priority" title="Priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="task-subject" title="Subject">
+                <option value="DSA">#DSA</option>
+                <option value="Web">#Web</option>
+                <option value="Math">#Math</option>
+                <option value="Core">#Core</option>
+              </select>
+              <button type="submit" id="add-task-btn" title="Add Task">+</button>
+            </form>
+          </section>
         </div>
       </div>
     </main>
@@ -67,5 +111,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
-             
