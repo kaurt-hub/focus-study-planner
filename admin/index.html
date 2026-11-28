@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planora | Admin Console</title>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell" style="flex-direction: column;">
+    <header class="topbar">
+      <div class="topbar-brand-group">
+        <h1>🛡️ Planora Admin Console</h1>
+        <span class="brand-tag">Live Metrics</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="../index.html" class="view-analytics-link" style="text-decoration:none;">← Back to Planora</a>
+      </div>
+    </header>
+
+    <div class="middle-row">
+      <div class="card">
+        <h3>Total Registered Users</h3>
+        <div class="today-mins-big" id="total-users-count">0</div>
+      </div>
+      <div class="card">
+        <h3>Active in Last 24 Hours</h3>
+        <div class="today-mins-big" id="active-users-count">0</div>
+      </div>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <div class="card-header">
+        <h3>Live User Directory</h3>
+        <button class="quick-log-btn" onclick="loadAdminStats()">↻ Refresh</button>
+      </div>
+      <table style="width:100%; border-collapse:collapse; text-align:left; font-size:14px;">
+        <thead>
+          <tr style="border-bottom:2px solid #fed7aa;">
+            <th style="padding:10px;">Name</th>
+            <th style="padding:10px;">Email</th>
+            <th style="padding:10px;">Status</th>
+            <th style="padding:10px;">Last Active</th>
+          </tr>
+        </thead>
+        <tbody id="admin-users-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "sb_publishable_qqs4yJt8dhlEi3ZMEoR7Hg_erGuMnlT";
+    const SUPABASE_ANON_KEY = "sb_publishable_qqs4yJt8dhlEi3ZMEoR7Hg_erGuMnlT";
+    const ADMIN_EMAIL = "kaurt2020@gmail.com";
+
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function loadAdminStats() {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user || user.email !== ADMIN_EMAIL) {
+        alert("Access denied. Sign in with the admin email on the main Planora app first.");
+        window.location.href = "../index.html";
+        return;
+      }
+
+      const { data: profiles, error } = await sb
+        .from("profiles")
+        .select("*")
+        .order("last_active", { ascending: false });
+
+      if (error) return console.error(error);
+
+      const now = Date.now();
+      const oneDayMs = 24 * 60 * 60 * 1000;
+      let activeCount = 0;
+
+      const tbody = document.getElementById("admin-users-tbody");
+      tbody.innerHTML = "";
+
+      profiles.forEach(p => {
+        const lastSeen = new Date(p.last_active);
+        const isActive = (now - lastSeen.getTime()) < oneDayMs;
+        if (isActive) activeCount++;
+
+        const tr = document.createElement("tr");
+        tr.style.borderBottom = "1px solid #ffedd5";
+        tr.innerHTML = `
+          <td style="padding:10px; font-weight:600;">${p.full_name || "Student"}</td>
+          <td style="padding:10px;">${p.email}</td>
+          <td style="padding:10px;">
+            <span class="pill ${isActive ? "priority-Low" : "priority-Medium"}">
+              ${isActive ? "● Active (24h)" : "Offline"}
+            </span>
+          </td>
+          <td style="padding:10px;">${lastSeen.toLocaleString()}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("total-users-count").textContent = profiles.length;
+      document.getElementById("active-users-count").textContent = activeCount;
+    }
+
+    loadAdminStats();
+  </script>
+</body>
+</html>
