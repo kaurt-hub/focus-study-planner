@@ -69,25 +69,90 @@ async function initUserSession() {
   renderAll();
 }
 
+const APP_URL = "https://kaurt-hub.github.io/focus-study-planner/";
+
+// Show / Hide Password Toggle
+document.getElementById("toggle-password-btn").addEventListener("click", () => {
+  const passInput = document.getElementById("login-password");
+  const toggleBtn = document.getElementById("toggle-password-btn");
+  const isHidden = passInput.type === "password";
+  passInput.type = isHidden ? "text" : "password";
+  toggleBtn.textContent = isHidden ? "🙈" : "👁️";
+});
+
+// Sign In + Sign Up with Email Confirmation
 document.getElementById("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fullName = document.getElementById("login-username").value.trim();
   const email = document.getElementById("login-email").value.trim();
   const password = document.getElementById("login-password").value;
 
-  let { error } = await sb.auth.signInWithPassword({ email, password });
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+
   if (error) {
-    const signUpRes = await sb.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name: fullName } }
-    });
-    if (signUpRes.error) {
-      alert(signUpRes.error.message);
+    if (error.message.toLowerCase().includes("invalid login credentials")) {
+      const signUpRes = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: APP_URL
+        }
+      });
+
+      if (signUpRes.error) {
+        alert(signUpRes.error.message);
+        return;
+      }
+
+      if (!signUpRes.data.session) {
+        alert("Verification email sent! Please check your inbox (and spam folder) and click the confirmation link before logging in.");
+        return;
+      }
+    } else {
+      alert(error.message);
       return;
     }
   }
+
   initUserSession();
+});
+
+// Forgot Password Link Handler
+document.getElementById("forgot-password-btn").addEventListener("click", async () => {
+  const email = document.getElementById("login-email").value.trim();
+  if (!email) {
+    alert("Enter your email address in the email box first, then click Forgot Password.");
+    return;
+  }
+
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: APP_URL
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert("Password reset link sent! Check your email inbox.");
+  }
+});
+
+// Handle Return from Password Reset Email Link
+sb.auth.onAuthStateChange(async (event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    const newPassword = prompt("Enter your new password (at least 6 characters):");
+    if (newPassword && newPassword.length >= 6) {
+      const { error } = await sb.auth.updateUser({ password: newPassword });
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Password updated! You are now signed in.");
+        initUserSession();
+      }
+    } else if (newPassword) {
+      alert("Password must be at least 6 characters.");
+    }
+  }
 });
 
 document.getElementById("logout-btn").addEventListener("click", async () => {
