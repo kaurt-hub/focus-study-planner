@@ -283,3 +283,33 @@ document.getElementById("quick-log-btn").addEventListener("click", () => {
 // Initial render
 updateTimerDisplay();
 renderSubjectChart();
+
+// ==========================================
+// SLICE 5: Quick Scratchpad & Dark Mode Toggle
+// ==========================================
+
+// 1. Auto-Saving Scratchpad
+const scratchpad = document.getElementById("scratchpad-input");
+const noteStatus = document.getElementById("note-status");
+
+scratchpad.value = localStorage.getItem("focusScratchpad") || "";
+
+scratchpad.addEventListener("input", () => {
+  localStorage.setItem("focusScratchpad", scratchpad.value);
+  noteStatus.textContent = "Saved ✓";
+});
+
+// 2. Dark Mode Toggle (Saved in localStorage)
+const themeToggleBtn = document.getElementById("theme-toggle");
+
+if (localStorage.getItem("focusDarkMode") === "true") {
+  document.body.classList.add("dark-mode");
+  themeToggleBtn.textContent = "☀️";
+}
+
+themeToggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  localStorage.setItem("focusDarkMode", isDark);
+  themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
+});

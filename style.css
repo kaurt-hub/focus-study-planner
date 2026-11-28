@@ -559,3 +559,55 @@ body {
   opacity: 0.9;
 }
 
+/* Slice 5: Quick Scratchpad Card */
+.save-status {
+  font-size: 12px;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.scratchpad-card textarea {
+  width: 100%;
+  border: 1px solid #e5e0db;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  background: #faf7f4;
+  color: var(--text-main);
+}
+
+.scratchpad-card textarea:focus {
+  border-color: var(--accent-orange);
+}
+
+/* Slice 5: Dark Mode Theme Overrides */
+body.dark-mode {
+  --bg-gradient: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+  --shell-bg: #1f1f23;
+  --card-bg: #2a2a30;
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .task-item,
+body.dark-mode .scratchpad-card textarea,
+body.dark-mode .add-task-form input,
+body.dark-mode .add-task-form select {
+  background: #323239;
+  color: #f4f4f5;
+  border-color: #3f3f46;
+}
+
+body.dark-mode .hero-card,
+body.dark-mode .pomodoro-card {
+  color: #2d2d2d;
+}
+
+body.dark-mode .theme-toggle {
+  background: #323239;
+  color: #f4f4f5;
+}
