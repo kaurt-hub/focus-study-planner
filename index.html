@@ -60,6 +60,16 @@
 
           <!-- Slice 3 & 4: Middle Split Row -->
           <div class="middle-row" id="middle-row">
+            <!-- Slice 4: Subject Study Mins Bar Chart -->
+            <section class="card chart-card">
+              <div class="card-header">
+                <h3>Subject Study Mins</h3>
+                <button class="quick-log-btn" id="quick-log-btn" title="Test adding 5 mins">+5m Log</button>
+              </div>
+              <div class="bar-chart" id="subject-chart">
+                <!-- JavaScript renders the 4 subject bars here -->
+              </div>
+            </section>
             <section class="card performance-card">
               <h3>Task Performance</h3>
               <div class="ring-container">
@@ -103,6 +113,33 @@
               <button type="submit" id="add-task-btn" title="Add Task">+</button>
             </form>
           </section>
+          <!-- Slice 4: Subject-Linked Pomodoro Timer -->
+          <section class="card pomodoro-card">
+            <div class="card-header">
+              <h3>Pomodoro Timer</h3>
+              <span class="pomo-status" id="pomo-status">Ready</span>
+            </div>
+
+            <div class="timer-display" id="timer-display">25:00</div>
+
+            <div class="pomo-subject-row">
+              <label for="pomo-subject">Subject:</label>
+              <select id="pomo-subject">
+                <option value="DSA">DSA</option>
+                <option value="Web">Web Dev</option>
+                <option value="Math">Mathematics</option>
+                <option value="Core">CS Core</option>
+              </select>
+            </div>
+
+            <div class="timer-controls">
+              <button class="circle-btn" id="minus-btn" title="Decrease 5 mins">-</button>
+              <button class="start-btn" id="start-btn">Start</button>
+              <button class="circle-btn" id="plus-btn" title="Increase 5 mins">+</button>
+              <button class="reset-btn" id="reset-btn" title="Reset Timer">↺</button>
+            </div>
+          </section>
+
         </div>
       </div>
     </main>

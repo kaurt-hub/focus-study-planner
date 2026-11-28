@@ -157,3 +157,129 @@ document.getElementById("add-task-form").addEventListener("submit", (e) => {
 });
 
 renderTasks();
+
+
+// ==========================================
+// SLICE 4: Subject Study Chart & Pomodoro Timer
+// ==========================================
+
+// 1. Subject Study Minutes Data (Saved in localStorage)
+let studyMins = JSON.parse(localStorage.getItem("focusStudyMins")) || {
+  DSA: 45,
+  Web: 60,
+  Math: 25,
+  Core: 35
+};
+
+const barColors = {
+  DSA: "#ff9a8b",
+  Web: "#ffcc70",
+  Math: "#84fab0",
+  Core: "#8fd3f4"
+};
+
+function renderSubjectChart() {
+  const chart = document.getElementById("subject-chart");
+  chart.innerHTML = "";
+
+  // Find the highest minutes so bars scale proportionally
+  const maxMins = Math.max(...Object.values(studyMins), 60);
+
+  Object.keys(studyMins).forEach(subject => {
+    const mins = studyMins[subject];
+    const heightPercent = Math.round((mins / maxMins) * 100);
+
+    const col = document.createElement("div");
+    col.className = "bar-col";
+    col.innerHTML = `
+      <span class="bar-value">${mins}m</span>
+      <div class="bar-fill" style="height: ${heightPercent}%; background: ${barColors[subject]};"></div>
+      <span class="bar-label">${subject}</span>
+    `;
+    chart.appendChild(col);
+  });
+}
+
+function logStudyMinutes(subject, minsToAdd) {
+  studyMins[subject] = (studyMins[subject] || 0) + minsToAdd;
+  localStorage.setItem("focusStudyMins", JSON.stringify(studyMins));
+  renderSubjectChart();
+}
+
+// 2. Pomodoro Countdown Timer Logic
+let sessionMinutes = 25;
+let secondsRemaining = sessionMinutes * 60;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  const mins = Math.floor(secondsRemaining / 60);
+  const secs = secondsRemaining % 60;
+  const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  document.getElementById("timer-display").textContent = formatted;
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("start-btn").textContent = "Start";
+}
+
+document.getElementById("start-btn").addEventListener("click", () => {
+  const statusEl = document.getElementById("pomo-status");
+
+  if (timerInterval) {
+    // Pause if already running
+    stopTimer();
+    statusEl.textContent = "Paused";
+  } else {
+    // Start countdown every 1000ms (1 second)
+    document.getElementById("start-btn").textContent = "Pause";
+    statusEl.textContent = "Focusing...";
+
+    timerInterval = setInterval(() => {
+      if (secondsRemaining > 0) {
+        secondsRemaining--;
+        updateTimerDisplay();
+      } else {
+        stopTimer();
+        statusEl.textContent = "Session Complete!";
+        const selectedSubject = document.getElementById("pomo-subject").value;
+        logStudyMinutes(selectedSubject, sessionMinutes);
+        alert(`Great job! Logged ${sessionMinutes} mins to ${selectedSubject}.`);
+        secondsRemaining = sessionMinutes * 60;
+        updateTimerDisplay();
+      }
+    }, 1000);
+  }
+});
+
+document.getElementById("minus-btn").addEventListener("click", () => {
+  if (timerInterval || sessionMinutes <= 5) return;
+  sessionMinutes -= 5;
+  secondsRemaining = sessionMinutes * 60;
+  updateTimerDisplay();
+});
+
+document.getElementById("plus-btn").addEventListener("click", () => {
+  if (timerInterval || sessionMinutes >= 90) return;
+  sessionMinutes += 5;
+  secondsRemaining = sessionMinutes * 60;
+  updateTimerDisplay();
+});
+
+document.getElementById("reset-btn").addEventListener("click", () => {
+  stopTimer();
+  document.getElementById("pomo-status").textContent = "Ready";
+  secondsRemaining = sessionMinutes * 60;
+  updateTimerDisplay();
+});
+
+// Quick Log button to test chart updates immediately
+document.getElementById("quick-log-btn").addEventListener("click", () => {
+  const selectedSubject = document.getElementById("pomo-subject").value;
+  logStudyMinutes(selectedSubject, 5);
+});
+
+// Initial render
+updateTimerDisplay();
+renderSubjectChart();
