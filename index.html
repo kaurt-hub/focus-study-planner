@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 1. USER LOGIN OVERLAY -->
+  <!-- USER LOGIN OVERLAY -->
   <div class="login-overlay" id="login-overlay">
     <div class="login-card">
       <div class="brand-logo login-logo">F</div>
@@ -21,6 +21,7 @@
     </div>
   </div>
 
+  <!-- MOTHER CARD (Gets twinkling stars in Dark Mode) -->
   <div class="app-shell">
     <!-- Left Vertical Sidebar -->
     <aside class="sidebar">
@@ -28,6 +29,7 @@
       <nav class="nav-pill">
         <button class="nav-btn active" data-view="dashboard" title="Overview">⊞</button>
         <button class="nav-btn" data-view="tasks" title="All Tasks & Goals">☑</button>
+        <button class="nav-btn" data-view="notes" title="Saved Sticky Notes">📝</button>
         <button class="nav-btn" data-view="analytics" title="Study Analytics">📊</button>
       </nav>
     </aside>
@@ -38,7 +40,7 @@
       <header class="topbar">
         <h1 id="page-title">Overview</h1>
         <div class="topbar-actions">
-          <div class="streak-badge">🔥 4-Day Streak</div>
+          <div class="streak-badge" id="streak-badge">🔥 1-Day Streak</div>
           <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
           <div class="profile-chip">
             <div class="avatar" id="user-avatar">T</div>
@@ -57,13 +59,13 @@
       <div class="bento-grid" id="dashboard-view">
         <!-- LEFT COLUMN -->
         <div class="col-left">
-          <!-- Hero Greeting, Smart Datesheet & Mini Exam Calendar -->
-          <section class="card hero-card">
+          <!-- Hero Greeting with 3-Phase Day/Evening/Night Scenery & Mini Calendar -->
+          <section class="card hero-card scenery-morning" id="hero-card">
             <div class="hero-left-side">
               <div class="hero-top-row">
                 <div>
                   <h2 id="greeting-text">Good morning!</h2>
-                  <p class="hero-subtitle">Stay focused and keep your streak alive.</p>
+                  <p class="hero-subtitle" id="hero-subtitle">Bright daytime energy — let's crush today's goals.</p>
                 </div>
                 <button class="add-exam-btn" id="add-exam-btn">+ Add Paper</button>
               </div>
@@ -72,7 +74,7 @@
               <div class="datesheet-list" id="datesheet-list"></div>
             </div>
 
-            <!-- 3. Mini Exam Calendar -->
+            <!-- Mini Exam Calendar -->
             <div class="mini-calendar-box">
               <div class="cal-header">
                 <button class="cal-nav" id="cal-prev" title="Previous Month">‹</button>
@@ -87,7 +89,7 @@
             </div>
           </section>
 
-          <!-- Middle Row: Today's Study Summary (No full graph here) + Performance Ring -->
+          <!-- Middle Row: Today's Study Summary + Performance Ring -->
           <div class="middle-row">
             <section class="card today-study-card">
               <div class="card-header">
@@ -114,23 +116,36 @@
             </section>
           </div>
 
-          <!-- Quick Scratchpad -->
-          <section class="card scratchpad-card">
+          <!-- STUDY NOTEPAD (LINED OR PLAIN WHITE OPTION + SAVE TO STICKY WALL) -->
+          <section class="card notepad-card" id="notepad-card">
             <div class="card-header">
-              <h3>Quick Scratchpad</h3>
-              <span class="save-status" id="note-status">Auto-saved</span>
+              <h3>📝 Study Notepad</h3>
+              <div class="notepad-controls">
+                <button type="button" class="paper-style-btn" id="paper-style-btn" title="Switch Lined / White Paper">
+                  📏 Lined
+                </button>
+                <input type="text" id="note-title-input" placeholder="Note title..." />
+                <button type="button" class="save-note-btn" id="save-note-btn">Save Note</button>
+              </div>
             </div>
+
             <textarea
               id="scratchpad-input"
-              rows="3"
-              placeholder="Jot down quick formulas, revision reminders, or links..."
+              class="ruled-paper"
+              rows="4"
+              placeholder="Write formulas, revision pointers, or quick notes here..."
             ></textarea>
+
+            <div class="notepad-footer-row">
+              <span class="hub-hint" id="saved-notes-count">0 saved sticky notes</span>
+              <button type="button" class="view-sticky-wall-btn" id="jump-notes-btn">Open Sticky Notes Wall →</button>
+            </div>
           </section>
         </div>
 
         <!-- RIGHT COLUMN -->
         <div class="col-right">
-          <!-- Today's Tasks Card (4. Free-text subject tag) -->
+          <!-- Today's Tasks Card (Free-text subject tag) -->
           <section class="card tasks-card">
             <div class="card-header">
               <h3>Today's Tasks</h3>
@@ -151,11 +166,20 @@
             </form>
           </section>
 
-          <!-- Subject-Linked Pomodoro Timer -->
+          <!-- Subject-Linked Pomodoro Timer with 3-Tune Alarm Selector -->
           <section class="card pomodoro-card">
             <div class="card-header">
               <h3>Pomodoro Timer</h3>
-              <span class="pomo-status" id="pomo-status">Ready</span>
+              <div class="pomo-header-actions">
+                <select id="alarm-tune-select" class="tune-select" title="Choose Alarm Tune">
+                  <option value="chime">Wind Chime</option>
+                  <option value="beep">Triple Beep</option>
+                  <option value="zen">Zen Bowl</option>
+                </select>
+                <button class="sound-btn" id="test-sound-btn" title="Preview Selected Tune">▶</button>
+                <button class="sound-btn" id="sound-toggle-btn" title="Mute/Unmute Alarm">🔊</button>
+                <span class="pomo-status" id="pomo-status">Ready</span>
+              </div>
             </div>
 
             <div class="timer-display" id="timer-display">25:00</div>
@@ -180,7 +204,6 @@
       <!-- ===================================== -->
       <section class="tasks-hub-view hidden" id="tasks-view">
         <div class="tasks-hub-grid">
-          <!-- Column 1: Today's Tasks Mirror -->
           <div class="card">
             <div class="card-header">
               <h3>📅 Today's Tasks</h3>
@@ -190,7 +213,6 @@
             <p class="hub-hint">Manage daily tasks here or on Overview.</p>
           </div>
 
-          <!-- Column 2: Weekly Tasks + Reminder Setup -->
           <div class="card">
             <div class="card-header">
               <h3>🗓️ Weekly Tasks</h3>
@@ -210,7 +232,6 @@
             </form>
           </div>
 
-          <!-- Column 3: Monthly Tasks + Reminder Setup -->
           <div class="card">
             <div class="card-header">
               <h3>🎯 Monthly Tasks</h3>
@@ -233,7 +254,24 @@
       </section>
 
       <!-- ===================================== -->
-      <!-- VIEW 3: ANALYTICS (7-DAY GRAPH ONLY)  -->
+      <!-- VIEW 3: CUTE STICKY NOTES WALL        -->
+      <!-- ===================================== -->
+      <section class="notes-wall-view hidden" id="notes-view">
+        <div class="card notes-wall-card">
+          <div class="card-header">
+            <div>
+              <h3>📌 My Saved Sticky Notes</h3>
+              <p class="analytics-sub">Click any sticky note to load it back into your notepad for editing</p>
+            </div>
+            <button type="button" class="add-exam-btn" id="back-to-notepad-btn">+ Write New Note</button>
+          </div>
+
+          <div class="sticky-notes-grid" id="sticky-notes-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 4: ANALYTICS (7-DAY GRAPH ONLY)  -->
       <!-- ===================================== -->
       <section class="analytics-view hidden" id="analytics-view">
         <div class="card analytics-card">
@@ -253,4 +291,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
