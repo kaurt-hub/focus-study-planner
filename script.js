@@ -2,7 +2,7 @@
 // 1. SUPABASE CLOUD CLIENT & PWA INSTALL PROMPT
 // ==========================================
 
-const SUPABASE_URL = "https://bttrhyfntdyjpmahrvzw.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://bttrhyfntdyjpmahrvzw.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_qqs4yJt8dhlEi3ZMEoR7Hg_erGuMnlT";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
