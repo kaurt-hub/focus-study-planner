@@ -1392,55 +1392,141 @@ body.dark-mode .theme-toggle {
   color: #fff7ed;
 }
 
-/* MOBILE & TABLET RESPONSIVENESS */
-@media (max-width: 960px) {
+/* =========================================================
+   MOBILE & TABLET RESPONSIVE LAYOUT (max-width: 768px)
+   ========================================================= */
+@media (max-width: 768px) {
   body {
-    padding: 10px;
+    padding: 0;
     align-items: flex-start;
   }
 
   .app-shell {
     flex-direction: column;
-    padding: 16px;
-    border-radius: 22px;
-    min-height: 94vh;
-    gap: 16px;
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    padding: 14px 14px 96px; /* extra bottom space so floating nav never covers cards */
+    gap: 14px;
+    box-shadow: none;
   }
 
+  /* Keep the top brand logo compact at the top-left */
   .sidebar {
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: flex-start;
+    width: 100%;
   }
 
+  /* Floating Bottom Pill Navigation Bar */
   .nav-pill {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 950;
     flex-direction: row;
-    flex: 0 1 auto;
-    padding: 6px 12px;
-    gap: 10px;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(234, 88, 12, 0.35);
   }
 
+  .nav-btn,
+  .icon-label-btn {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: 17px;
+  }
+
+  .icon-label-btn small,
+  .nav-btn small {
+    font-size: 0.6rem;
+  }
+
+  /* Topbar & Header Adjustments */
+  .topbar {
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+
+  .topbar h1,
+  #page-title {
+    font-size: 21px;
+  }
+
+  .brand-tag {
+    font-size: 0.78rem;
+    padding: 5px 12px;
+  }
+
+  /* Single-Column Card Stack */
   .bento-grid,
+  .middle-row,
   .tasks-hub-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .hero-card {
     flex-direction: column;
+    padding: 18px;
   }
 
   .mini-calendar-box {
     width: 100%;
   }
 
-  .middle-row {
-    grid-template-columns: 1fr;
-  }
-
+  /* Touch-Sized Task Form (prevents iOS zoom & avoids cramped inputs) */
   .add-task-form {
     flex-wrap: wrap;
+    gap: 8px;
   }
 
+  .add-task-form input,
+  .add-task-form select,
+  .goal-form input,
+  .goal-form select,
+  #login-form input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .add-task-form input:first-child {
+    flex: 1 1 100%;
+  }
+
+ 
   .add-task-form .subject-input {
     max-width: none;
+    flex: 1 1 42%;
+  }
+
+  .add-task-form select {
+    flex: 1 1 36%;
+  }
+
+  .add-task-form button {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* 7-Day Chart Fit on Narrow Screens */
+  .weekly-chart {
+    height: 210px;
+    gap: 8px;
+    padding: 16px 4px 0;
+  }
+
+  .week-bar-fill {
+    width: 28px;
+  }
+
+  .sticky-notes-grid {
+    grid-template-columns: 1fr;
   }
 }
