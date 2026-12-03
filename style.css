@@ -178,7 +178,7 @@ body.dark-mode .app-shell::before {
   flex: 1;
 }
 
-/* TRANSLUCENT GLASS SIDEBAR BUTTONS (REPLACES WHITE BOXES) */
+/* TRANSLUCENT GLASS SIDEBAR BUTTONS */
 .nav-btn,
 .icon-label-btn {
   display: inline-flex;
@@ -354,6 +354,12 @@ body.dark-mode .app-shell::before {
   cursor: pointer;
 }
 
+.subview-topbar {
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: flex-start;
+}
+
 /* REMINDER BANNER */
 .reminder-banner {
   background: #fff7ed;
@@ -367,58 +373,6 @@ body.dark-mode .app-shell::before {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-/* DAILY FOCUS HIGHLIGHT BANNER */
-.highlight-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 20px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(251, 146, 60, 0.06));
-  border: 1px solid rgba(249, 115, 22, 0.35);
-  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.08);
-}
-
-.highlight-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.highlight-pill {
-  background: #f97316;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-#highlight-display-text {
-  font-weight: 600;
-  font-size: 0.98rem;
-}
-
-.highlight-edit-btn {
-  background: transparent;
-  border: 1px solid rgba(249, 115, 22, 0.45);
-  color: #f97316;
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.highlight-edit-btn:hover {
-  background: #f97316;
-  color: #ffffff;
 }
 
 /* BENTO GRID */
@@ -1027,9 +981,12 @@ body.dark-mode .app-shell::before {
   border-radius: 8px;
 }
 
-.priority-High { background: #fee2e2; color: #dc2626; }
-.priority-Medium { background: #fef3c7; color: #d97706; }
-.priority-Low { background: #dcfce7; color: #16a34a; }
+.priority-High,
+.priority-high { background: #fee2e2; color: #dc2626; }
+.priority-Medium,
+.priority-medium { background: #fef3c7; color: #d97706; }
+.priority-Low,
+.priority-low { background: #dcfce7; color: #16a34a; }
 
 .subject-tag {
   background: #fce7f3;
@@ -1372,11 +1329,6 @@ body.dark-mode .streak-badge {
   background: rgba(251, 146, 60, 0.2);
   color: #fdba74;
   border: 1px solid rgba(251, 146, 60, 0.35);
-}
-
-body.dark-mode .highlight-banner {
-  background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(236, 72, 153, 0.16));
-  border: 1px solid rgba(251, 146, 60, 0.45);
 }
 
 body.dark-mode .reminder-banner {
