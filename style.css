@@ -164,6 +164,7 @@ body.dark-mode .app-shell::before {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  cursor: pointer;
   box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
 }
 
@@ -849,7 +850,7 @@ body.dark-mode .app-shell::before {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid #fdba74;
   color: #c2410c;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 10px;
   font-size: 11.5px;
   font-weight: 600;
@@ -1336,39 +1337,77 @@ body.dark-mode .app-shell::before {
   color: var(--text-muted);
 }
 
-/* DARK MODE OVERRIDES */
+/* =========================================================
+   VIBRANT AURORA NIGHT (DARK MODE OVERRIDES)
+   ========================================================= */
 body.dark-mode {
-  --bg-gradient: linear-gradient(135deg, #130f1d 0%, #1f162b 50%, #2a1829 100%);
-  --shell-bg: #171321;
-  --card-bg: #221c30;
+  --bg-gradient: linear-gradient(135deg, #0b0618 0%, #1c1033 48%, #321236 100%);
+  --shell-bg: linear-gradient(160deg, #160e29 0%, #231438 55%, #2f1538 100%);
+  --card-bg: rgba(38, 26, 62, 0.86);
   --text-main: #fff7ed;
-  --text-muted: #bfa8a0;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --text-muted: #d6c3e0;
+  --accent-primary: #fb923c;
+  --accent-pink: #f472b6;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(244, 114, 182, 0.18);
+}
+
+body.dark-mode .card,
+body.dark-mode .topbar,
+body.dark-mode .mini-calendar-box {
+  background: linear-gradient(145deg, rgba(46, 31, 74, 0.92), rgba(31, 20, 52, 0.92));
+  border: 1px solid rgba(251, 146, 60, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+body.dark-mode .today-mins-big {
+  background: linear-gradient(135deg, #fb923c 0%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode .quick-log-btn,
+body.dark-mode .task-badge,
+body.dark-mode .streak-badge {
+  background: rgba(251, 146, 60, 0.2);
+  color: #fdba74;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+}
+
+body.dark-mode .highlight-banner {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(236, 72, 153, 0.16));
+  border: 1px solid rgba(251, 146, 60, 0.45);
+}
+
+body.dark-mode .reminder-banner {
+  background: rgba(249, 115, 22, 0.16);
+  border-left: 5px solid #fb923c;
+  color: #fed7aa;
 }
 
 body.dark-mode .notepad-card {
-  background: linear-gradient(135deg, #272036 0%, #2f1f33 100%);
-  border-color: #3e3354;
+  background: linear-gradient(135deg, rgba(56, 35, 84, 0.92) 0%, rgba(72, 31, 68, 0.92) 100%);
+  border-color: rgba(244, 114, 182, 0.3);
 }
 
 body.dark-mode .notepad-card.plain-mode {
-  background: #262034;
-  border-color: #3e3354;
+  background: rgba(38, 26, 62, 0.92);
+  border-color: rgba(244, 114, 182, 0.25);
 }
 
 body.dark-mode .ruled-paper {
-  background-color: #2b233b;
+  background-color: rgba(26, 17, 44, 0.85);
   color: #fff7ed;
-  border-color: #3e3354;
+  border-color: rgba(244, 114, 182, 0.28);
   background-image:
-    linear-gradient(90deg, transparent 18px, rgba(244, 114, 182, 0.35) 18px, rgba(244, 114, 182, 0.35) 19.5px, transparent 19.5px),
-    repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, #372d4a 25px, #372d4a 26px);
+    linear-gradient(90deg, transparent 18px, rgba(244, 114, 182, 0.45) 18px, rgba(244, 114, 182, 0.45) 19.5px, transparent 19.5px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, rgba(255, 255, 255, 0.08) 25px, rgba(255, 255, 255, 0.08) 26px);
 }
 
 body.dark-mode .plain-paper {
-  background: #2b233b;
+  background: rgba(26, 17, 44, 0.85);
   color: #fff7ed;
-  border-color: #3e3354;
+  border-color: rgba(244, 114, 182, 0.28);
 }
 
 body.dark-mode .task-item,
@@ -1381,15 +1420,15 @@ body.dark-mode .view-analytics-link,
 body.dark-mode .cal-nav,
 body.dark-mode .notepad-controls input,
 body.dark-mode .paper-style-btn,
-body.dark-mode .view-sticky-wall-btn {
-  background: #2c243d;
+body.dark-mode .view-sticky-wall-btn,
+body.dark-mode .theme-toggle {
+  background: rgba(26, 17, 44, 0.88);
   color: #fff7ed;
-  border-color: #3e3354;
+  border: 1px solid rgba(251, 146, 60, 0.28);
 }
 
-body.dark-mode .theme-toggle {
-  background: #2c243d;
-  color: #fff7ed;
+body.dark-mode .progress-ring {
+  background: conic-gradient(#fb923c 0deg, rgba(255, 255, 255, 0.12) 0deg);
 }
 
 /* =========================================================
@@ -1406,32 +1445,40 @@ body.dark-mode .theme-toggle {
     width: 100%;
     min-height: 100vh;
     border-radius: 0;
-    padding: 14px 14px 96px; /* extra bottom space so floating nav never covers cards */
+    overflow: visible;
+    padding: 14px 14px 125px;
     gap: 14px;
     box-shadow: none;
   }
 
-  /* Keep the top brand logo compact at the top-left */
+  /* Raise .sidebar stacking context so .nav-pill floats ABOVE all cards */
   .sidebar {
+    position: relative;
+    z-index: 1000;
     flex-direction: row;
     justify-content: flex-start;
     width: 100%;
   }
 
+  .dashboard {
+    position: relative;
+    z-index: 1;
+  }
+
   /* Floating Bottom Pill Navigation Bar */
   .nav-pill {
     position: fixed;
-    bottom: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
     left: 12px;
     right: 12px;
-    z-index: 950;
+    z-index: 1001;
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
     padding: 8px 10px;
     gap: 6px;
     border-radius: 24px;
-    box-shadow: 0 12px 30px rgba(234, 88, 12, 0.35);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.25);
   }
 
   .nav-btn,
@@ -1448,7 +1495,6 @@ body.dark-mode .theme-toggle {
     font-size: 0.6rem;
   }
 
-  /* Topbar & Header Adjustments */
   .topbar {
     padding: 12px 16px;
     border-radius: 16px;
@@ -1464,7 +1510,6 @@ body.dark-mode .theme-toggle {
     padding: 5px 12px;
   }
 
-  /* Single-Column Card Stack */
   .bento-grid,
   .middle-row,
   .tasks-hub-grid {
@@ -1481,7 +1526,6 @@ body.dark-mode .theme-toggle {
     width: 100%;
   }
 
-  /* Touch-Sized Task Form (prevents iOS zoom & avoids cramped inputs) */
   .add-task-form {
     flex-wrap: wrap;
     gap: 8px;
@@ -1500,7 +1544,6 @@ body.dark-mode .theme-toggle {
     flex: 1 1 100%;
   }
 
- 
   .add-task-form .subject-input {
     max-width: none;
     flex: 1 1 42%;
@@ -1515,7 +1558,6 @@ body.dark-mode .theme-toggle {
     height: 44px;
   }
 
-  /* 7-Day Chart Fit on Narrow Screens */
   .weekly-chart {
     height: 210px;
     gap: 8px;

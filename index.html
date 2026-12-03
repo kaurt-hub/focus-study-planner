@@ -13,8 +13,8 @@
   />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700;1,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -34,15 +34,15 @@
         <input type="text" id="login-username" placeholder="Your Name (e.g., Taran)" required />
         <input type="email" id="login-email" placeholder="Email address" required />
         <div style="position:relative;width:100%;">
-  <input type="password" id="login-password" placeholder="Password (min 6 characters)" required style="width:100%;padding-right:42px;" />
-  <button type="button" id="toggle-password-btn" title="Show or hide password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;opacity:0.75;">
-    👁️
-  </button>
-</div>
+          <input type="password" id="login-password" placeholder="Password (min 6 characters)" required style="width:100%;padding-right:42px;" />
+          <button type="button" id="toggle-password-btn" title="Show or hide password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;opacity:0.75;">
+            👁️
+          </button>
+        </div>
 
-<button type="button" id="forgot-password-btn" style="background:none;border:none;color:var(--accent-primary);cursor:pointer;font-size:0.85rem;margin-top:6px;text-decoration:underline;align-self:flex-end;">
-  Forgot Password?
-</button>
+        <button type="button" id="forgot-password-btn" style="background:none;border:none;color:var(--accent-primary);cursor:pointer;font-size:0.85rem;margin-top:6px;text-decoration:underline;align-self:flex-end;">
+          Forgot Password?
+        </button>
         <button type="submit" class="login-submit-btn">Enter Planora →</button>
       </form>
     </div>
@@ -50,9 +50,9 @@
 
   <!-- MOTHER CARD (Gets twinkling stars in Dark Mode) -->
   <div class="app-shell">
-    <!-- Left Vertical Sidebar -->
+    <!-- Left Vertical Sidebar (Floats at bottom on mobile) -->
     <aside class="sidebar">
-      <div class="brand-logo" title="Planora">
+      <div class="brand-logo back-to-overview-btn" title="Back to Overview">
         <svg viewBox="0 0 64 64" width="28" height="28">
           <path d="M14 23 C21 20 27 21 32 25 C37 21 43 20 50 23 L50 46 C43 43 37 44 32 48 C27 44 21 43 14 46 Z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
           <line x1="32" y1="25" x2="32" y2="48" stroke="white" stroke-width="3.2"/>
@@ -60,30 +60,30 @@
         </svg>
       </div>
       <nav class="nav-pill">
-        <button type="button" id="jump-tasks-btn" class="icon-label-btn" title="Jump to Tasks">
-  <span>✅</span>
-  <small>Tasks</small>
-</button>
+        <button type="button" id="jump-tasks-btn" class="icon-label-btn js-jump-tasks" title="Jump to Tasks">
+          <span>✅</span>
+          <small>Tasks</small>
+        </button>
 
-<button type="button" id="jump-notes-btn" class="icon-label-btn" title="Jump to Study Notes">
-  <span>📝</span>
-  <small>Notes</small>
-</button>
+        <button type="button" id="jump-notes-btn" class="icon-label-btn js-jump-notes" title="Jump to Study Notes">
+          <span>📝</span>
+          <small>Notes</small>
+        </button>
 
-<button type="button" id="jump-analytics-btn" class="icon-label-btn" title="View 7-Day Study Graph">
-  <span>📊</span>
-  <small>Graph</small>
-</button>
+        <button type="button" id="jump-analytics-btn" class="icon-label-btn js-jump-analytics" title="View 7-Day Study Graph">
+          <span>📊</span>
+          <small>Graph</small>
+        </button>
 
-<button type="button" id="theme-toggle-btn" class="icon-label-btn" title="Switch Light or Dark Theme">
-  <span>🌓</span>
-  <small>Theme</small>
-</button>
+        <button type="button" id="theme-toggle-btn" class="icon-label-btn js-theme-toggle" title="Switch Light or Dark Theme">
+          <span>🌓</span>
+          <small>Theme</small>
+        </button>
 
-<button type="button" id="logout-btn" class="icon-label-btn" title="Sign Out">
-  <span>🚪</span>
-  <small>Logout</small>
-</button>
+        <button type="button" id="logout-btn" class="icon-label-btn js-logout" title="Sign Out">
+          <span>🚪</span>
+          <small>Logout</small>
+        </button>
       </nav>
     </aside>
 
@@ -98,12 +98,12 @@
         <div class="topbar-actions">
           <button class="install-app-btn hidden" id="install-app-btn">📲 Install App</button>
           <div class="streak-badge" id="streak-badge">🔥 0-Day Streak</div>
-          <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+          <button class="theme-toggle js-theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
           <div class="profile-chip">
             <div class="avatar" id="user-avatar">P</div>
             <span id="user-display-name">Student</span>
           </div>
-          <button class="logout-btn" id="logout-btn" title="Sign Out">Logout</button>
+          <button class="logout-btn js-logout" title="Sign Out">Logout</button>
         </div>
       </header>
 
@@ -155,7 +155,7 @@
               <div class="today-study-body">
                 <div class="today-mins-big" id="today-total-mins">0 mins</div>
                 <p class="today-mins-sub" id="today-top-subject">Start a Pomodoro session or log focus time</p>
-                <button class="view-analytics-link" id="jump-analytics-btn">View 7-Day Graph →</button>
+                <button type="button" class="view-analytics-link js-jump-analytics">View 7-Day Graph →</button>
               </div>
             </section>
 
@@ -194,7 +194,7 @@
 
             <div class="notepad-footer-row">
               <span class="hub-hint" id="saved-notes-count">0 saved sticky notes</span>
-              <button type="button" class="view-sticky-wall-btn" id="jump-notes-btn">Open Sticky Notes Wall →</button>
+              <button type="button" class="view-sticky-wall-btn js-jump-notes">Open Sticky Notes Wall →</button>
             </div>
           </section>
         </div>
@@ -213,11 +213,11 @@
             <form class="add-task-form" id="add-task-form">
               <input type="text" id="task-input" placeholder="Task name..." required />
               <input type="text" id="task-subject" class="subject-input" placeholder="Subject (e.g. OS)" required />
-             <select id="task-priority" aria-label="Task Priority" title="Select Task Priority">
-              <option value="low">🟢 Priority: Low</option>
-              <option value="medium" selected>🟡 Priority: Medium</option>
-              <option value="high">🔴 Priority: High</option>
-            </select>
+              <select id="task-priority" aria-label="Task Priority" title="Select Task Priority">
+                <option value="low">🟢 Priority: Low</option>
+                <option value="medium" selected>🟡 Priority: Medium</option>
+                <option value="high">🔴 Priority: High</option>
+              </select>
               <button type="submit" title="Add Task">+</button>
             </form>
           </section>
@@ -259,6 +259,9 @@
       <!-- VIEW 2: DEDICATED TASKS & GOALS PAGE  -->
       <!-- ===================================== -->
       <section class="tasks-hub-view hidden" id="tasks-view">
+        <div class="subview-topbar">
+          <button type="button" class="view-sticky-wall-btn back-to-overview-btn">← Back to Overview</button>
+        </div>
         <div class="tasks-hub-grid">
           <div class="card">
             <div class="card-header">
@@ -317,9 +320,12 @@
           <div class="card-header">
             <div>
               <h3>📌 My Saved Sticky Notes</h3>
-              <p class="analytics-sub">Click any sticky note to load it back into your notepad for editing</p>
+              <p class="analytics-sub">Click any note to edit, or swipe right / tap Back to return to Overview</p>
             </div>
-            <button type="button" class="add-exam-btn" id="back-to-notepad-btn">+ Write New Note</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="view-sticky-wall-btn back-to-overview-btn">← Back to Overview</button>
+              <button type="button" class="add-exam-btn" id="back-to-notepad-btn">+ Write New Note</button>
+            </div>
           </div>
 
           <div class="sticky-notes-grid" id="sticky-notes-grid"></div>
@@ -336,7 +342,10 @@
               <h3>Today & Last 7 Days Study History</h3>
               <p class="analytics-sub">Daily focus minutes across the past week</p>
             </div>
-            <span class="task-badge" id="weekly-total-badge">0 mins this week</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="task-badge" id="weekly-total-badge">0 mins this week</span>
+              <button type="button" class="view-sticky-wall-btn back-to-overview-btn">← Back to Overview</button>
+            </div>
           </div>
           <div class="weekly-chart" id="weekly-chart"></div>
         </div>

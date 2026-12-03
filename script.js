@@ -926,3 +926,56 @@ themeToggleBtn.addEventListener("click", () => {
 
 updateTimerDisplay();
 initUserSession();
+// =========================================================
+// MOBILE SWIPE-RIGHT & BACK-TO-OVERVIEW NAVIGATION
+// =========================================================
+function returnToOverview() {
+  const homeNavBtn =
+    document.querySelector('.nav-btn[data-view="overview"]') ||
+    document.querySelector('.nav-btn[data-target="overview"]') ||
+    document.querySelector('.brand-logo');
+
+  if (homeNavBtn) {
+    homeNavBtn.click();
+    return;
+  }
+
+  const overview = document.querySelector('.bento-grid');
+  const subViews = document.querySelectorAll('.notes-wall-view, .tasks-hub-view, .analytics-view');
+  const pageTitle = document.getElementById('page-title');
+
+  if (overview) overview.classList.remove('hidden');
+  subViews.forEach((view) => view.classList.add('hidden'));
+  if (pageTitle) pageTitle.textContent = 'Overview';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.back-to-overview-btn') || e.target.closest('.brand-logo')) {
+    returnToOverview();
+  }
+});
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+document.addEventListener('touchstart', (e) => {
+  if (e.changedTouches && e.changedTouches.length > 0) {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+  const deltaX = e.changedTouches[0].screenX - touchStartX;
+  const deltaY = Math.abs(e.changedTouches[0].screenY - touchStartY);
+
+  if (deltaX > 75 && deltaY < 50) {
+    const overview = document.querySelector('.bento-grid');
+    if (overview && overview.classList.contains('hidden')) {
+      returnToOverview();
+    }
+  }
+}, { passive: true });
