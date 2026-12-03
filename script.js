@@ -69,7 +69,7 @@ async function initUserSession() {
   renderAll();
 }
 
-const APP_URL = "https://kaurt-hub.github.io/focus-study-planner/";
+const APP_URL = window.location.origin + window.location.pathname;
 
 // Show / Hide Password Toggle
 document.getElementById("toggle-password-btn").addEventListener("click", () => {
@@ -153,11 +153,6 @@ sb.auth.onAuthStateChange(async (event) => {
       alert("Password must be at least 6 characters.");
     }
   }
-});
-
-document.getElementById("logout-btn").addEventListener("click", async () => {
-  await sb.auth.signOut();
-  location.reload();
 });
 
 // ==========================================
@@ -879,7 +874,7 @@ function deleteSavedNote(id) {
 }
 
 // ==========================================
-// 10. SIDEBAR NAVIGATION & DARK MODE
+// 10. SIDEBAR NAVIGATION, DARK MODE & MOBILE SWIPE
 // ==========================================
 
 function switchView(viewName) {
@@ -899,83 +894,91 @@ function switchView(viewName) {
   };
   document.getElementById("page-title").textContent = titles[viewName] || "Overview";
 
+  if (viewName === "tasks") {
+    renderTasks();
+    renderGoals();
+  }
   if (viewName === "analytics") renderWeeklyChart();
   if (viewName === "notes") renderStickyNotes();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+  btn.addEventListener("click", () => {
+    const targetView = btn.getAttribute("data-view");
+    if (targetView) switchView(targetView);
+  });
 });
 
-document.getElementById("jump-analytics-btn").addEventListener("click", () => switchView("analytics"));
-document.getElementById("jump-notes-btn").addEventListener("click", () => switchView("notes"));
-document.getElementById("back-to-notepad-btn").addEventListener("click", () => switchView("dashboard"));
+document.querySelectorAll(".js-jump-tasks").forEach(btn => {
+  btn.addEventListener("click", () => switchView("tasks"));
+});
+document.querySelectorAll(".js-jump-notes").forEach(btn => {
+  btn.addEventListener("click", () => switchView("notes"));
+});
+document.querySelectorAll(".js-jump-analytics").forEach(btn => {
+  btn.addEventListener("click", () => switchView("analytics"));
+});
+document.querySelectorAll(".back-to-overview-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchView("dashboard"));
+});
+
+const backToNotepadBtn = document.getElementById("back-to-notepad-btn");
+if (backToNotepadBtn) {
+  backToNotepadBtn.addEventListener("click", () => switchView("dashboard"));
+}
 
 const themeToggleBtn = document.getElementById("theme-toggle");
-if (localStorage.getItem("planoraDarkMode") === "true") {
-  document.body.classList.add("dark-mode");
-  themeToggleBtn.textContent = "☀️";
+
+function applySavedTheme() {
+  const isDark = localStorage.getItem("planoraDarkMode") === "true";
+  document.body.classList.toggle("dark-mode", isDark);
+  if (themeToggleBtn) themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
 }
 
-themeToggleBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark-mode");
-  const isDark = document.body.classList.contains("dark-mode");
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle("dark-mode");
   localStorage.setItem("planoraDarkMode", isDark);
-  themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
+  if (themeToggleBtn) themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
+}
+
+applySavedTheme();
+
+document.querySelectorAll(".js-theme-toggle, #theme-toggle, #theme-toggle-btn").forEach(btn => {
+  btn.addEventListener("click", toggleDarkMode);
 });
 
-updateTimerDisplay();
-initUserSession();
-// =========================================================
-// MOBILE SWIPE-RIGHT & BACK-TO-OVERVIEW NAVIGATION
-// =========================================================
-function returnToOverview() {
-  const homeNavBtn =
-    document.querySelector('.nav-btn[data-view="overview"]') ||
-    document.querySelector('.nav-btn[data-target="overview"]') ||
-    document.querySelector('.brand-logo');
-
-  if (homeNavBtn) {
-    homeNavBtn.click();
-    return;
-  }
-
-  const overview = document.querySelector('.bento-grid');
-  const subViews = document.querySelectorAll('.notes-wall-view, .tasks-hub-view, .analytics-view');
-  const pageTitle = document.getElementById('page-title');
-
-  if (overview) overview.classList.remove('hidden');
-  subViews.forEach((view) => view.classList.add('hidden'));
-  if (pageTitle) pageTitle.textContent = 'Overview';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-document.addEventListener('click', (e) => {
-  if (e.target.closest('.back-to-overview-btn') || e.target.closest('.brand-logo')) {
-    returnToOverview();
-  }
+document.querySelectorAll(".js-logout").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    await sb.auth.signOut();
+    location.reload();
+  });
 });
 
 let touchStartX = 0;
 let touchStartY = 0;
 
-document.addEventListener('touchstart', (e) => {
+document.addEventListener("touchstart", (e) => {
   if (e.changedTouches && e.changedTouches.length > 0) {
     touchStartX = e.changedTouches[0].screenX;
     touchStartY = e.changedTouches[0].screenY;
   }
 }, { passive: true });
 
-document.addEventListener('touchend', (e) => {
+document.addEventListener("touchend", (e) => {
   if (!e.changedTouches || e.changedTouches.length === 0) return;
 
   const deltaX = e.changedTouches[0].screenX - touchStartX;
   const deltaY = Math.abs(e.changedTouches[0].screenY - touchStartY);
 
   if (deltaX > 75 && deltaY < 50) {
-    const overview = document.querySelector('.bento-grid');
-    if (overview && overview.classList.contains('hidden')) {
-      returnToOverview();
+    const dashboard = document.getElementById("dashboard-view");
+    if (dashboard && dashboard.classList.contains("hidden")) {
+      switchView("dashboard");
     }
   }
 }, { passive: true });
+
+updateTimerDisplay();
+initUserSession();
